@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Band History - バンド活動記録</title>
+<style>
+:root{
+ --bg:#f1f5f9;
+ --bg-grad:linear-gradient(135deg, #eef2ff 0%, #f8fafc 48%, #f0f9ff 100%);
+ --card:rgba(255,255,255,.92);
+ --card-solid:#ffffff;
+ --text:#0f172a;
+ --sub:#334155;
+ --muted:#64748b;
+ --line:rgba(203,213,225,.75);
+ --line-subtle:rgba(226,232,240,.9);
+ --accent:#2563eb;
+ --accent-indigo:#4f46e5;
+ --accent-grad:linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+ --accent-glow:rgba(37,99,235,.15);
+ --accent2:#eff6ff;
+ --amber:#d97706;
+ --amber-bg:#fef3c7;
+ --danger:#e11d48;
+ --danger-bg:#fff1f2;
+ --shadow-sm:0 2px 8px rgba(15,23,42,.04), 0 1px 2px rgba(15,23,42,.03);
+ --shadow-md:0 10px 28px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.04);
+ --gold:#d97706;
+ --silver:#475569;
+ --bronze:#b45309
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg-grad);
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;
+ min-height:100vh;
+ -webkit-font-smoothing:antialiased
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:all .18s cubic-bezier(.16,1,.3,1)}
+
+header{
+ background:rgba(255,255,255,.78);
+ backdrop-filter:blur(16px);
+ -webkit-backdrop-filter:blur(16px);
+ color:var(--text);
+ padding:18px 28px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ border-bottom:1px solid var(--line);
+ box-shadow:0 4px 20px rgba(15,23,42,.04)
+}
+.header-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:40px;height:40px;border-radius:12px;
+ background:var(--accent-grad);
+ color:#fff;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 6px 16px rgba(37,99,235,.28);
+ flex-shrink:0
+}
+.brand-kicker{
+ font-size:11px;font-weight:700;letter-spacing:.1em;
+ color:var(--accent);text-transform:uppercase;margin-bottom:1px
+}
+h1{font-size:22px;margin:0;letter-spacing:-.01em;font-weight:800}
+.subtitle{color:var(--muted);font-size:12px;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.btn{
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:9px 14px;
+ background:var(--card-solid);
+ color:var(--sub);
+ font-weight:600;
+ box-shadow:var(--shadow-sm)
+}
+.btn:hover{border-color:#93c5fd;color:var(--accent);background:#f8fafc;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.primary{
+ background:var(--accent-grad);
+ color:#fff;
+ border-color:transparent;
+ box-shadow:0 4px 14px rgba(37,99,235,.28)
+}
+.btn.primary:hover{color:#fff;filter:brightness(1.06);box-shadow:0 6px 20px rgba(37,99,235,.36)}
+.btn.active-toggle{
+ background:var(--accent2);
+ color:var(--accent);
+ border-color:#93c5fd
+}
+.btn.ghost{
+ background:rgba(255,255,255,.7);
+ color:var(--sub);
+ border-color:var(--line);
+ box-shadow:none
+}
+.btn.ghost:hover{background:#fff;color:var(--accent);border-color:#93c5fd}
+.btn.danger{
+ background:var(--danger-bg);
+ color:var(--danger);
+ border-color:#fecdd3;
+ box-shadow:none
+}
+.btn.danger:hover{background:#ffe4e6;border-color:#fda4af}
+.btn.sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.xs{padding:4px 8px;font-size:11px;border-radius:7px}
+
+main{max-width:1200px;margin:22px auto;padding:0 20px 48px}
+nav{
+ display:inline-flex;
+ gap:6px;
+ margin-bottom:20px;
+ background:rgba(255,255,255,.75);
+ backdrop-filter:blur(12px);
+ border:1px solid var(--line);
+ padding:5px;
+ border-radius:14px;
+ box-shadow:var(--shadow-sm);
+ flex-wrap:wrap
+}
+.tab{
+ border:0;
+ background:transparent;
+ padding:9px 18px;
+ border-radius:10px;
+ color:var(--muted);
+ font-weight:600
+}
+.tab:hover{color:var(--text);background:rgba(241,245,249,.8)}
+.tab.active{
+ background:var(--accent-grad);
+ color:#fff;
+ box-shadow:0 4px 12px rgba(37,99,235,.25)
+}
+
+.panel{display:none}.panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
+.card{
+ background:var(--card);
+ backdrop-filter:blur(10px);
+ border:1px solid rgba(255,255,255,.95);
+ outline:1px solid var(--line);
+ border-radius:16px;
+ padding:18px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:var(--shadow-md);
+ transition:transform .18s ease, box-shadow .18s ease
+}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(15,23,42,.08)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .label{font-size:12px;color:var(--muted);font-weight:600}
+.card-icon{
+ width:28px;height:28px;border-radius:8px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:13px;font-weight:700;
+ background:var(--accent2);color:var(--accent)
+}
+.card:nth-child(2) .card-icon{background:#eef2ff;color:#4f46e5}
+.card:nth-child(3) .card-icon{background:#ecfdf5;color:#059669}
+.card:nth-child(4) .card-icon{background:#fffbeb;color:#d97706}
+.card:nth-child(5) .card-icon{background:#f0f9ff;color:#0284c7}
+.card .num{
+ font-size:30px;
+ font-weight:800;
+ margin-top:10px;
+ color:var(--text);
+ letter-spacing:-.02em;
+ font-variant-numeric:tabular-nums
+}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{
+ background:var(--card);
+ backdrop-filter:blur(10px);
+ border:1px solid rgba(255,255,255,.95);
+ outline:1px solid var(--line);
+ border-radius:16px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:var(--shadow-md)
+}
+.box h2{
+ font-size:15px;
+ margin:0 0 14px;
+ color:var(--text);
+ font-weight:700;
+ display:flex;
+ align-items:center;
+ gap:8px
+}
+.box h2::before{
+ content:"";
+ width:4px;height:16px;border-radius:99px;
+ background:var(--accent-grad);
+ display:inline-block
+}
+.box-head-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:12px
+}
+.box-head-row h2{margin:0}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.filters-left{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters-right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters select,.filters input,.select-sm{
+ padding:9px 12px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#fff;
+ color:var(--text);
+ box-shadow:var(--shadow-sm)
+}
+.select-sm{padding:5px 9px;font-size:12px;border-radius:8px}
+.filters select:focus,.filters input:focus,.select-sm:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+
+.toggle-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);cursor:pointer;font-weight:500}
+.mini-check{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);cursor:pointer;font-weight:500}
+.mini-check input{margin:0;cursor:pointer;accent-color:var(--amber)}
+input[type="checkbox"]{accent-color:var(--accent)}
+
+.label-with-mini{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.label-with-mini label{margin-bottom:0!important}
+.badge{
+ display:inline-block;
+ padding:2px 9px;
+ border-radius:999px;
+ font-size:11px;
+ font-weight:700
+}
+.badge.guerilla{background:var(--amber-bg);color:#92400e;border:1px solid #fde68a}
+.badge.local{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.badge.added{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.badge.merged{background:#eef2ff;color:#4338ca;border:1px solid #c7d2fe}
+.badge.count{background:var(--accent);color:#fff;padding:1px 7px;margin-left:4px;font-size:11px}
+
+.rank-scroll{max-height:430px;overflow-y:auto;padding-right:2px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line-subtle);font-size:13px;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:rgba(239,246,255,.65)}
+
+.rank-num{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:26px;
+ height:24px;
+ padding:0 6px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:800;
+ background:#f1f5f9;
+ color:var(--muted);
+ font-variant-numeric:tabular-nums
+}
+.rank-num.r1{background:#fef3c7;color:var(--gold);box-shadow:inset 0 0 0 1px #fcd34d}
+.rank-num.r2{background:#f1f5f9;color:var(--silver);box-shadow:inset 0 0 0 1px #cbd5e1}
+.rank-num.r3{background:#ffedd5;color:var(--bronze);box-shadow:inset 0 0 0 1px #fdba74}
+.rank-count{font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.song-sublist{margin:6px 0 0;padding-left:18px;color:var(--sub);font-size:12px;line-height:1.65}
+.edit-banner{
+ background:#fffbeb;
+ border:1px solid #fcd34d;
+ color:#92400e;
+ padding:12px 14px;
+ border-radius:12px;
+ margin-bottom:16px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ font-size:13px
+}
+
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field label{display:block;font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.field input,.field select,.field textarea{
+ width:100%;
+ padding:10px 12px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#fff;
+ color:var(--text);
+ box-shadow:var(--shadow-sm)
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.field textarea{min-height:130px;line-height:1.55;resize:vertical}
+.field.full{grid-column:1/-1}
+.field code{background:var(--accent2);color:var(--accent);padding:2px 6px;border-radius:6px;font-weight:600}
+
+.ym-picker{display:flex;gap:8px;align-items:center}
+.ym-picker select{flex:1;min-width:0}
+
+.member-input{display:flex;gap:8px}
+.member-input .ac-wrap{flex:1}
+.member-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{
+ background:var(--accent2);
+ border:1px solid #bfdbfe;
+ color:#1e40af;
+ border-radius:999px;
+ padding:5px 11px;
+ font-size:12px;
+ font-weight:600;
+ display:inline-flex;
+ align-items:center;
+ gap:5px
+}
+.chip-meta{
+ font-size:11px;
+ font-weight:700;
+ color:#3b82f6;
+ background:#fff;
+ border:1px solid #dbeafe;
+ padding:1px 6px;
+ border-radius:999px
+}
+.chip button{border:0;background:none;margin-left:2px;color:var(--muted);font-weight:700}
+.chip button:hover{color:var(--danger)}
+
+.row-actions{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.keep-opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--sub)}
+.keep-opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.preview-badge{
+ display:inline-block;
+ margin-top:6px;
+ padding:4px 11px;
+ border-radius:999px;
+ background:var(--accent2);
+ color:var(--accent);
+ font-size:12px;
+ font-weight:700
+}
+
+.barrow{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;margin:9px 0;font-size:12px}
+.barrow span{color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+.barrow b{color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent-grad);border-radius:99px}
+
+.ac-wrap{position:relative;width:100%}
+.ac-list{
+ position:absolute;
+ left:0;right:0;
+ top:calc(100% + 4px);
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:12px;
+ box-shadow:0 12px 30px rgba(15,23,42,.12);
+ z-index:30;
+ max-height:240px;
+ overflow-y:auto;
+ display:none
+}
+.ac-list.open{display:block}
+.ac-item{
+ padding:9px 12px;
+ font-size:13px;
+ color:var(--sub);
+ cursor:pointer;
+ border-bottom:1px solid var(--line-subtle);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px
+}
+.ac-item:last-child{border-bottom:0}
+.ac-item:hover,.ac-item.active{background:var(--accent2);color:var(--accent);font-weight:600}
+.ac-item-sub{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+.merge-drawer{
+ background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 100%);
+ border:1px solid #c7d2fe;
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:16px;
+ animation:fadeIn .18s ease
+}
+.merge-drawer h3{margin:0 0 6px;font-size:14px;font-weight:800;color:#312e81}
+.merge-grid{
+ display:grid;
+ grid-template-columns:1fr auto 1fr auto;
+ gap:10px;
+ align-items:end;
+ margin-top:10px
+}
+.merge-grid label{display:block;font-size:11px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.merge-grid select{
+ width:100%;
+ padding:8px 10px;
+ border:1px solid var(--line);
+ border-radius:9px;
+ background:#fff;
+ font-size:13px
+}
+.merge-arrow{padding-bottom:8px;font-weight:800;color:#4f46e5;font-size:16px}
+.merge-rules-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.merge-rule-chip{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ background:#fff;
+ border:1px solid #c7d2fe;
+ border-radius:999px;
+ padding:5px 12px;
+ font-size:12px;
+ color:#1e1b4b;
+ font-weight:600
+}
+.merge-rule-chip button{
+ border:0;background:none;color:var(--danger);font-weight:700;padding:0 2px
+}
+
+dialog.share-dialog{
+ background:#ffffff;
+ color:var(--text);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:22px;
+ max-width:580px;
+ width:94%;
+ box-shadow:0 24px 64px rgba(15,23,42,.22)
+}
+dialog.share-dialog::backdrop{background:rgba(15,23,42,.52);backdrop-filter:blur(6px)}
+.share-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.share-top h3{margin:0;font-size:17px;font-weight:800}
+.share-controls{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+ background:#f8fafc;
+ border:1px solid var(--line-subtle);
+ border-radius:12px;
+ padding:12px 14px;
+ margin-bottom:12px
+}
+.share-name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.share-name-row label{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.share-name-row input{
+ flex:1;
+ min-width:180px;
+ padding:7px 11px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#fff;
+ font-size:13px;
+ color:var(--text)
+}
+.share-name-row input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.share-opts{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}
+.share-opts select{
+ padding:4px 8px;
+ border:1px solid var(--line);
+ border-radius:7px;
+ background:#fff;
+ font-size:12px;
+ font-weight:600;
+ color:var(--text)
+}
+.share-preview-box{
+ background:linear-gradient(135deg,#e2e8f0,#f1f5f9);
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:12px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ max-height:58vh;
+ overflow:auto
+}
+.share-preview-box canvas{width:100%;max-width:350px;height:auto;border-radius:10px;display:block;box-shadow:0 12px 28px rgba(15,23,42,.16)}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+
+@media(max-width:980px){
+ .grid3{grid-template-columns:1fr}
+ .merge-grid{grid-template-columns:1fr}
+ .merge-arrow{display:none}
+}
+@media(max-width:850px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .grid2,.formgrid{grid-template-columns:1fr}
+ .header-inner{align-items:flex-start;flex-direction:column}
+ .barrow{grid-template-columns:92px 1fr 40px}
+}
+
+.allbands-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.seg-group{display:inline-flex;background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg-btn.active{background:#fff;color:var(--accent);box-shadow:var(--shadow-sm)}
+.band-summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.band-master-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.band-master-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.band-master-name{font-size:16px;font-weight:800;color:var(--text);margin:0}
+.band-master-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px}
+.pill-tag{font-size:11px;font-weight:600;background:#f8fafc;border:1px solid var(--line);color:var(--sub);padding:2px 8px;border-radius:999px}
+.pill-tag.me{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:700}
+.nickname-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.nickname-bar label{font-size:12px;font-weight:700;color:#1e40af;white-space:nowrap}
+.nickname-bar input{padding:7px 11px;border:1px solid #93c5fd;border-radius:8px;background:#fff;font-size:13px;color:var(--text);min-width:220px}
+.nickname-bar input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+
+.adv-search-panel{
+ background:#f8fafc;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:14px 16px;
+ margin-bottom:14px;
+ animation:fadeIn .16s ease
+}
+.adv-search-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:10px
+}
+.adv-field label{
+ display:block;
+ font-size:11px;
+ font-weight:700;
+ color:var(--sub);
+ margin-bottom:4px
+}
+.adv-field input{
+ width:100%;
+ padding:7px 10px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:#fff;
+ font-size:13px;
+ color:var(--text)
+}
+.adv-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.adv-search-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:10px;
+ padding-top:8px;
+ border-top:1px solid var(--line-subtle)
+}
+
+.allbands-rank-drawer{
+ background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%);
+ border:1px solid #bfdbfe;
+ border-radius:14px;
+ padding:16px;
+ margin-bottom:16px;
+ animation:fadeIn .18s ease
+}
+.allbands-rank-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:12px
+}
+.allbands-rank-head h3{
+ margin:0;
+ font-size:14px;
+ font-weight:800;
+ color:#1e3a8a
+}
+
+#loginScreen{
+ position:fixed;inset:0;z-index:9999;
+ display:flex;align-items:center;justify-content:center;
+ padding:24px;
+ background:linear-gradient(135deg,#eef2ff 0%,#f8fafc 48%,#f0f9ff 100%);
+}
+.login-card{
+ width:min(420px,100%);
+ background:rgba(255,255,255,.96);
+ border:1px solid var(--line);
+ border-radius:24px;
+ padding:32px 28px;
+ box-shadow:var(--shadow-md);
+ text-align:center;
+}
+.login-icon{
+ width:56px;height:56px;border-radius:16px;margin:0 auto 16px;
+ background:var(--accent-grad);color:#fff;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 8px 22px rgba(37,99,235,.25);
+}
+.login-card h2{margin:0 0 8px;font-size:24px}
+.login-card p{margin:0 0 22px;color:var(--muted);line-height:1.7;font-size:14px}
+.login-input{
+ width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:12px;
+ outline:none;background:#fff;transition:border-color .15s,box-shadow .15s;
+ text-align:center;letter-spacing:.06em;
+}
+.login-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-glow)}
+.login-button{width:100%;margin-top:12px;justify-content:center}
+.login-message{min-height:24px;margin-top:12px;font-size:13px;color:var(--danger)}
+#loginScreen[hidden]{display:none}
+#loginUserBadge{display:none}
+body.auth-locked > header,body.auth-locked > main{visibility:hidden}
+</style>
+</head>
+<body class="auth-locked">
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-icon" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+        <path d="M7 11V8a5 5 0 0 1 10 0v3"></path>
+      </svg>
+    </div>
+    <h2>サークルIDでログイン</h2>
+    <p>サークルから配布されたIDを入力してください。<br>登録されているIDのみ閲覧できます。</p>
+    <form id="loginForm" onsubmit="loginWithMemberId(event)">
+      <input id="memberIdInput" class="login-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="例：GE001" maxlength="64">
+      <button class="btn primary login-button" type="submit">ログイン</button>
+    </form>
+    <div id="loginMessage" class="login-message" aria-live="polite"></div>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <div>
+        <div class="brand-kicker">Music Club &amp; Setlist Log</div>
+        <h1>Band History</h1>
+        <div class="subtitle">バンド活動・コピー曲・メンバーの記録と統計</div>
+      </div>
+    </div>
+    <div class="actions">
+      <span id="dbSyncStatus" class="small"></span>
+      <button class="btn ghost" type="button" onclick="loadRecordsFromJson(true)">再読み込み</button>
+      <span id="loginUserBadge" class="small"></span>
+      <button id="logoutBtn" class="btn ghost" type="button" onclick="logoutMember()" style="display:none">ログアウト</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav>
+  <button class="tab active" data-tab="dashboard">ダッシュボード</button>
+  <button class="tab" data-tab="add" id="addTabBtn">活動を追加</button>
+  <button class="tab" data-tab="records">記録一覧</button>
+  <button class="tab" data-tab="allbands">全バンド</button>
+</nav>
+
+<section id="dashboard" class="panel active">
+  <div class="box">
+    <div class="filters">
+      <div class="filters-left">
+        <label>集計年度 <select id="yearFilter" onchange="renderAll()"><option value="all">全年度</option></select></label>
+        <label>ランキング表示 <select id="dashboardRankLimit" onchange="renderAll()">
+          <option value="10" selected>TOP 10</option>
+          <option value="20">TOP 20</option>
+          <option value="50">TOP 50</option>
+          <option value="100">TOP 100</option>
+        </select></label>
+        <label class="mini-check"><input type="checkbox" id="includeGuerilla" checked onchange="renderAll()"> 合宿ゲリラライブを含める</label>
+        <label class="mini-check"><input type="checkbox" id="excludeSelfMember" checked onchange="renderAll()"> 一緒に組んだメンバーから自分を除外</label>
+      </div>
+      <div class="filters-right">
+        <span class="small" id="dashboardScopeNote">※ 4月〜翌3月の年度で集計</span>
+        <button class="btn primary sm" type="button" onclick="openShareDialog()">SNS用に画像出力</button>
+      </div>
+    </div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="grid2">
+    <div class="box"><h2 id="artistRankTitle">コピーしたアーティスト TOP10（出演回数）</h2><div id="artistRank"></div></div>
+    <div class="box"><h2 id="memberRankTitle">一緒に組んだメンバー TOP10（出演回数）</h2><div id="memberRank"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="box"><h2 id="songRankTitle">コピーした曲 TOP10</h2><div id="songRank"></div></div>
+    <div class="box"><h2>年度別活動量（出演回数・4月〜翌3月）</h2><div id="yearChart"></div></div>
+  </div>
+</section>
+
+<section id="add" class="panel">
+  <div class="box">
+    <h2 id="addFormTitle">活動を追加（曲の一括入力対応・手元保存）</h2>
+    <div id="editBanner" class="edit-banner" style="display:none">
+      <span><strong>編集中：</strong>自分で追加したバンド出演データを編集しています。</span>
+      <button class="btn sm" type="button" onclick="cancelEditMode()">編集をキャンセルして新規追加へ</button>
+    </div>
+    <div class="formgrid">
+      <div class="field">
+        <label>コピー時期（年・月）</label>
+        <div class="ym-picker">
+          <select id="dateYear" onchange="updateFiscalPreview()"></select>
+          <select id="dateMonth" onchange="updateFiscalPreview()">
+            <option value="">月を選択</option>
+            <option value="01">1月</option>
+            <option value="02">2月</option>
+            <option value="03">3月</option>
+            <option value="04">4月</option>
+            <option value="05">5月</option>
+            <option value="06">6月</option>
+            <option value="07">7月</option>
+            <option value="08">8月</option>
+            <option value="09">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+          </select>
+        </div>
+        <div id="fiscalPreview" class="small" style="margin-top:6px"></div>
+      </div>
+      <div class="field">
+        <div class="label-with-mini">
+          <label for="liveName">ライブ名・イベント名（任意）</label>
+          <label class="mini-check"><input type="checkbox" id="isGuerilla"> 合宿ゲリラ</label>
+        </div>
+        <div class="ac-wrap"><input id="liveName" autocomplete="off" placeholder="例：〇〇大学祭 / 定期ライブ"></div>
+      </div>
+      <div class="field full"><label>バンド名</label><div class="ac-wrap"><input id="band" autocomplete="off" placeholder="例：○○大学祭バンド（頭文字から予測表示・最大5件）"></div></div>
+      <div class="field full"><label>基本のコピー元アーティスト（行ごとに指定する場合は空欄でも可）</label><div class="ac-wrap"><input id="artist" autocomplete="off" placeholder="例：BUMP OF CHICKEN（頭文字から予測表示・最大5件）"></div></div>
+      <div class="field full">
+        <label>曲名（1行につき1曲・一括入力可）</label>
+        <textarea id="songs" oninput="updateSongPreview()" placeholder="例：
+天体観測
+カルマ
+BUMP OF CHICKEN | ダイヤモンド"></textarea>
+        <div><span id="songPreview" class="preview-badge">入力済み：0曲</span></div>
+        <div class="small" style="margin-top:6px">※ 改行区切りで複数曲を一気に追加できます。行内に <code>アーティスト | 曲名</code>（または <code> / </code>）と書くと、その行だけアーティストを上書きできます。</div>
+      </div>
+      <div class="field full">
+        <label>メンバー（IDで同ニックネームを区別して追加）</label>
+        <div class="member-input">
+          <div class="ac-wrap"><input id="memberInput" autocomplete="off" placeholder="ニックネームやIDを入力して候補から選択（カンマ区切りで複数追加も可）"></div>
+          <button class="btn" type="button" onclick="addMember()">追加</button>
+        </div>
+        <div class="small" style="margin-top:5px">※ 同ニックネームがいる場合は候補に <code>ID</code> が表示されます。候補をクリックして選択すると確実に区別して登録できます。</div>
+        <div id="memberList" class="member-list"></div>
+      </div>
+    </div>
+
+    <div class="keep-opts" id="keepOpts">
+      <label><input type="checkbox" id="keepDate" checked> 登録後も「時期」を残す</label>
+      <label><input type="checkbox" id="keepLive" checked> 登録後も「ライブ名」を残す</label>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn primary" id="submitRecordBtn" type="button" onclick="submitAddOrEdit()">まとめて登録</button>
+      <button class="btn" type="button" onclick="clearForm(true)">すべてクリア</button>
+    </div>
+    <div class="small" style="margin-top:10px">※ ここで追加・編集したデータはブラウザ内（localStorage）に保存されます。</div>
+  </div>
+</section>
+
+<section id="records" class="panel">
+  <div class="box">
+    <div class="box-head-row">
+      <h2>記録一覧（自分の活動記録・バンド単位）</h2>
+      <button type="button" class="btn sm" id="toggleMergeDrawerBtn" onclick="toggleMergeDrawer()">メンバー個別統合 <span id="mergeRuleCountBadge" class="badge count" style="display:none">0</span></button>
+    </div>
+
+    <div id="memberMergeDrawer" class="merge-drawer" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3>メンバー個別統合（自分の画面・集計専用）</h3>
+        <button type="button" class="btn sm ghost" onclick="toggleMergeDrawer(false)">閉じる</button>
+      </div>
+      <div class="small">同じニックネームを別IDで複数回登録している場合など、自分の画面上の記録・ランキングで同一人物として合算表示できます（元のJSONデータは変更されません）。</div>
+      <div class="merge-grid">
+        <div>
+          <label for="mergeSourceSelect">統合元（まとめる側）</label>
+          <select id="mergeSourceSelect"></select>
+        </div>
+        <div class="merge-arrow">→</div>
+        <div>
+          <label for="mergeTargetSelect">統合先（このメンバーに統一）</label>
+          <select id="mergeTargetSelect"></select>
+        </div>
+        <div>
+          <button type="button" class="btn primary sm" onclick="addMemberMergeRule()">統合を実行</button>
+        </div>
+      </div>
+      <div id="mergeRulesContainer" class="merge-rules-list"></div>
+    </div>
+
+    <div class="filters">
+      <div class="filters-left">
+        <input id="search" placeholder="時期・年度・ライブ名・バンド・アーティスト・曲・メンバーを検索" oninput="renderRecords()">
+        <select id="recordYear" onchange="renderRecords()"><option value="all">全年度</option></select>
+        <select id="sortBy" onchange="renderRecords()">
+          <option value="date-desc">並べ替え：時期（新しい順）</option>
+          <option value="date-asc">並べ替え：時期（古い順）</option>
+          <option value="band-asc">並べ替え：バンド名（昇順）</option>
+          <option value="live-asc">並べ替え：ライブ名（昇順）</option>
+          <option value="songs-desc">並べ替え：曲数（多い順）</option>
+        </select>
+      </div>
+      <div class="filters-right">
+        <label class="toggle-label"><input type="checkbox" id="showAllSongs" onchange="toggleShowAllSongs(this.checked)"> 全バンドの曲を表示</label>
+        <button class="btn danger sm" type="button" onclick="deleteSelected()">選択した記録を削除</button>
+      </div>
+    </div>
+    <div id="recordTable" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section id="allbands" class="panel">
+  <div class="box">
+    <div class="allbands-toolbar">
+      <div>
+        <h2 style="margin:0">全バンドカタログ</h2>
+        <div class="small">自分が出演したステージを選択して、個人の「記録一覧」に追加できます（同ニックネームはIDで区別）。</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn sm" id="toggleAllBandsRankBtn" onclick="toggleAllBandsRankingDrawer()">集計ランキングを表示</button>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" id="allbandsModeStage" onclick="setAllBandsViewMode('stage')">出演ステージ一覧</button>
+          <button type="button" class="seg-btn" id="allbandsModeCard" onclick="setAllBandsViewMode('cards')">カード表示</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="allbandsRankDrawer" class="allbands-rank-drawer" style="display:none">
+      <div class="allbands-rank-head">
+        <h3>全バンド 集計ランキング（現在の絞り込み条件に連動）</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <label class="small" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--sub)">
+            表示順位：
+            <select id="allbandsRankLimit" class="select-sm" onchange="renderAllBands()">
+              <option value="10" selected>TOP 10</option>
+              <option value="20">TOP 20</option>
+              <option value="50">TOP 50</option>
+              <option value="100">TOP 100</option>
+            </select>
+          </label>
+          <button type="button" class="btn sm ghost" onclick="toggleAllBandsRankingDrawer(false)">閉じる</button>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="box" style="margin-bottom:0">
+          <h2 id="allbandsArtistRankTitle">コピーされたアーティスト TOP10</h2>
+          <div id="allbandsArtistRank"></div>
+        </div>
+        <div class="box" style="margin-bottom:0">
+          <h2 id="allbandsSongRankTitle">よく演奏された曲 TOP10</h2>
+          <div id="allbandsSongRank"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="box" style="margin-bottom:0">
+          <h2 id="allbandsMemberRankTitle">参加メンバー TOP10（出演回数）</h2>
+          <div id="allbandsMemberRank"></div>
+        </div>
+        <div class="box" style="margin-bottom:0">
+          <div class="box-head-row">
+            <h2 id="allbandsComboRankTitle">よく組まれたメンバー組み合わせ</h2>
+            <select id="allbandsComboSize" class="select-sm" onchange="renderAllBands()">
+              <option value="2" selected>2人組（ペア）</option>
+              <option value="3">3人組（トリオ）</option>
+              <option value="band">バンド単位（4人以上）</option>
+            </select>
+          </div>
+          <div id="allbandsComboRank"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nickname-bar">
+      <label for="myNicknameFilter">ニックネームで抽出：</label>
+      <div class="ac-wrap" style="max-width:290px">
+        <input id="myNicknameFilter" autocomplete="off" placeholder="ニックネームを入力（候補から選択可）" oninput="onNicknameFilterInput()">
+      </div>
+      <label class="mini-check"><input type="checkbox" id="onlyMyBandsCheck" onchange="renderAllBands()"> 該当メンバーが含まれるステージのみ表示</label>
+      <label class="mini-check"><input type="checkbox" id="hideAlreadyAddedCheck" onchange="renderAllBands()"> 記録一覧に追加済みを隠す</label>
+      <span class="small" id="allbandsPoolStats" style="margin-left:auto"></span>
+    </div>
+
+    <div class="filters" style="margin-bottom:14px">
+      <div class="filters-left">
+        <input id="allbandsSearch" placeholder="キーワード一括検索（全項目）" oninput="renderAllBands()">
+        <button type="button" class="btn sm" id="advSearchToggleBtn" onclick="toggleAdvancedSearchPanel()">詳細検索 <span id="advActiveBadge" class="badge count" style="display:none">0</span></button>
+        <select id="allbandsYear" onchange="renderAllBands()"><option value="all">全年度</option></select>
+        <select id="allbandsSort" onchange="renderAllBands()">
+          <option value="recent-desc">並べ替え：時期（新しい順）</option>
+          <option value="recent-asc">並べ替え：時期（古い順）</option>
+          <option value="songs-desc">並べ替え：曲数（多い順）</option>
+          <option value="name-asc">並べ替え：バンド名（昇順）</option>
+        </select>
+      </div>
+      <div class="filters-right">
+        <label class="mini-check"><input type="checkbox" id="allbandsIncludeGuerilla" checked onchange="renderAllBands()"> 合宿ゲリラを含める</label>
+        <button type="button" class="btn primary sm" onclick="addSelectedAllBandsToPersonal()">チェックしたステージを記録一覧に追加</button>
+      </div>
+    </div>
+
+    <div id="advSearchPanel" class="adv-search-panel" style="display:none">
+      <div class="adv-search-grid">
+        <div class="adv-field">
+          <label for="advBand">バンド名のみ</label>
+          <input id="advBand" placeholder="例：〇〇バンド" oninput="renderAllBands()">
+        </div>
+        <div class="adv-field">
+          <label for="advArtist">コピー元アーティストのみ</label>
+          <input id="advArtist" placeholder="例：BUMP OF CHICKEN" oninput="renderAllBands()">
+        </div>
+        <div class="adv-field">
+          <label for="advSong">曲名のみ</label>
+          <input id="advSong" placeholder="例：天体観測" oninput="renderAllBands()">
+        </div>
+        <div class="adv-field">
+          <label for="advLive">ライブ名のみ</label>
+          <input id="advLive" placeholder="例：大学祭" oninput="renderAllBands()">
+        </div>
+        <div class="adv-field">
+          <label for="advMember">メンバー（ニックネーム）のみ</label>
+          <input id="advMember" placeholder="例：たろう" oninput="renderAllBands()">
+        </div>
+      </div>
+      <div class="adv-search-footer">
+        <span class="small">※ 入力した項目はすべてAND条件（すべて満たすステージ）で絞り込まれます。</span>
+        <button type="button" class="btn sm ghost" onclick="clearAdvancedSearch()">詳細条件をクリア</button>
+      </div>
+    </div>
+
+    <div id="allbandsContent"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="shareDialog" class="share-dialog">
+  <div class="share-top">
+    <h3>SNS投稿用サマリー画像</h3>
+    <button class="btn sm" type="button" onclick="closeShareDialog()">閉じる</button>
+  </div>
+  <div class="share-controls">
+    <div class="share-name-row">
+      <label for="shareUserName">表示名（任意）</label>
+      <input id="shareUserName" placeholder="例：田中 / Gt.佐藤（画像に表示されます）" oninput="onShareNameInput()">
+    </div>
+    <div class="share-opts">
+      <label class="toggle-label">表示順位：
+        <select id="shareTopLimit" onchange="drawShareCard()">
+          <option value="5">TOP 5</option>
+          <option value="10" selected>TOP 10</option>
+        </select>
+      </label>
+      <label class="toggle-label"><input type="checkbox" id="hideMembersInImage" onchange="drawShareCard()"> メンバー名を隠す</label>
+      <label class="toggle-label"><input type="checkbox" id="darkCardTheme" onchange="drawShareCard()"> ダーク背景</label>
+    </div>
+  </div>
+  <div class="share-preview-box">
+    <canvas id="shareCanvas" width="1080" height="1560"></canvas>
+  </div>
+  <div class="share-actions">
+    <button class="btn" type="button" onclick="downloadShareImage()">画像を保存（PNG）</button>
+    <button class="btn primary" id="nativeShareBtn" type="button" onclick="shareImageNative()">共有する</button>
+  </div>
+</dialog>
+
+<script>
+const DATA_JSON_URL = "./band-history-data.json";
+const USER_NAME_KEY = "band-history-user-name";
+const AUTH_ID_KEY = "band-history-member-id";
+const AUTH_NAME_KEY = "band-history-member-name";
+const PERSONAL_RECORDS_KEY = "band-history-personal-records-v1";
+const MANUAL_RECORDS_KEY = "band-history-manual-records-v1";
+const MEMBER_MERGES_KEY = "band-history-member-merges-v1";
+
+let registeredMembers = [];
+let catalogRecords = [];
+let personalRecords = JSON.parse(localStorage.getItem(PERSONAL_RECORDS_KEY) || "[]");
+let manualRecords = JSON.parse(localStorage.getItem(MANUAL_RECORDS_KEY) || "[]");
+let memberMergeMap = JSON.parse(localStorage.getItem(MEMBER_MERGES_KEY) || "{}");
+let records = [];
+let membersDraft = [];
+let editingStageKey = null;
+let expandedStages = new Set();
+let expandedAllBandStages = new Set();
+let latestDashboardStats = null;
+let allBandsViewMode = "stage";
+let selectedMemberIdFilter = "";
+
+function isUnregisteredSong(songTitle){
+  const s = String(songTitle ?? "").trim();
+  if (!s) return true;
+  const normalized = s.replace(/[（()）\s]/g, "");
+  return normalized === "曲名未登録" || normalized === "未登録";
+}
+
+function savePersonalRecords(){
+  localStorage.setItem(PERSONAL_RECORDS_KEY, JSON.stringify(personalRecords));
+}
+
+function saveManualRecords(){
+  localStorage.setItem(MANUAL_RECORDS_KEY, JSON.stringify(manualRecords));
+}
+
+function saveMemberMergeMap(){
+  localStorage.setItem(MEMBER_MERGES_KEY, JSON.stringify(memberMergeMap));
+}
+
+function formatMemberDistinctTag(member, includeRealName = false){
+  const parts = [];
+  const idStr = String(member.id ?? "").trim();
+  const isSynthetic = idStr.startsWith("nick:") || idStr.startsWith("manual-nick:");
+  if (idStr && !isSynthetic) parts.push(`ID:${idStr}`);
+  if (includeRealName && member.realName && member.realName !== member.nickname) {
+    parts.push(member.realName);
+  }
+  return parts.join(" / ");
+}
+
+function normalizeMemberEntries(r){
+  const entries = [];
+  const pushEntry = (rawId, rawNick, rawReal) => {
+    const nick = String(rawNick ?? "").trim();
+    const real = String(rawReal ?? "").trim();
+    const idVal = String(rawId ?? "").trim();
+    const display = nick || real || idVal;
+    if (!display) return;
+    const keyId = idVal || `nick:${display.toLowerCase()}`;
+    entries.push({
+      id: keyId,
+      nickname: display,
+      realName: real
+    });
+  };
+
+  const primaryArray = Array.isArray(r.memberEntries)
+    ? r.memberEntries
+    : (Array.isArray(r.members) ? r.members : []);
+
+  if (primaryArray.length) {
+    primaryArray.forEach(item => {
+      if (item && typeof item === "object") {
+        const idVal = item.custom_id ?? item.member_custom_id ?? item.id ?? item.member_id ?? item.user_id ?? "";
+        const nickVal = item.nickname ?? item.nick_name ?? item.nick ?? item.display_name ?? "";
+        const realVal = item.member_name ?? item.memberName ?? item.name ?? "";
+        pushEntry(idVal, nickVal, realVal);
+      } else {
+        const s = String(item ?? "").trim();
+        if (s) pushEntry("", s, "");
+      }
+    });
+  } else {
+    const singleId = r.custom_id ?? r.member_custom_id ?? r.id ?? "";
+    const singleNick = r.nickname ?? r.nick_name ?? r.nick ?? "";
+    const singleReal = r.member_name ?? r.memberName ?? r.name ?? "";
+    if (singleId || singleNick || singleReal) {
+      if (String(singleNick).includes(",") || String(singleNick).includes("、")) {
+        String(singleNick).split(/[,、，]/).map(s => s.trim()).filter(Boolean).forEach(nk => pushEntry("", nk, ""));
+      } else {
+        pushEntry(singleId, singleNick, singleReal);
+      }
+    }
+  }
+
+  const dedupById = new Map();
+  entries.forEach(ent => {
+    if (!dedupById.has(ent.id)) {
+      dedupById.set(ent.id, ent);
+    }
+  });
+
+  const dedupFinal = [];
+  const seenNickAndId = new Set();
+  dedupById.forEach(ent => {
+    const pairKey = `${ent.id}::${ent.nickname}`;
+    if (!seenNickAndId.has(pairKey)) {
+      seenNickAndId.add(pairKey);
+      dedupFinal.push(ent);
+    }
+  });
+
+  return dedupFinal;
+}
+
+function resolveMergedMemberId(memberId){
+  let cur = String(memberId || "");
+  const visited = new Set();
+  while (cur && memberMergeMap[cur] && !visited.has(cur)) {
+    visited.add(cur);
+    cur = String(memberMergeMap[cur]);
+  }
+  return cur;
+}
+
+function getKnownMemberInfoById(targetId){
+  const all = [...catalogRecords, ...personalRecords, ...manualRecords].flatMap(r => normalizeMemberEntries(r));
+  return all.find(m => m.id === targetId) || null;
+}
+
+function applyPersonalMemberMerges(entries){
+  const merged = [];
+  const seenIds = new Set();
+  (entries || []).forEach(ent => {
+    const finalId = resolveMergedMemberId(ent.id);
+    if (seenIds.has(finalId)) return;
+    seenIds.add(finalId);
+    if (finalId !== ent.id) {
+      const targetInfo = getKnownMemberInfoById(finalId);
+      merged.push({
+        id: finalId,
+        nickname: targetInfo?.nickname || ent.nickname,
+        realName: targetInfo?.realName || ent.realName || "",
+        _mergedFrom: ent.id
+      });
+    } else {
+      merged.push(ent);
+    }
+  });
+  return merged;
+}
+
+function normalizeCatalogRecord(r, idx = 0){
+  const normDate = normalizeYearMonth(r.date || r.year_month || "");
+  const date = normDate || (r.date || r.year_month || "");
+  const memberEntries = normalizeMemberEntries(r);
+  const fy = r.fiscalYear || r.fiscal_year || calcFiscalYear(date) || (r.year ? String(r.year) : "");
+  const liveName = String(r.liveName || r.live_name || "").trim();
+  const liveType = r.liveType || r.live_type || (liveName.includes("ゲリラ") ? "guerilla" : "normal");
+  return {
+    id: r.id ?? `cat-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+    date,
+    year: date.length >= 4 ? date.slice(0, 4) : (r.year ? String(r.year) : ""),
+    fiscalYear: fy,
+    liveType,
+    liveName,
+    band: String(r.band || r.band_name || "名称未設定バンド").trim(),
+    artist: String(r.artist || r.artist_name || "").trim(),
+    song: String(r.song || r.song_title || r.title || "(曲名未登録)").trim(),
+    memberEntries,
+    members: memberEntries.map(m => m.nickname)
+  };
+}
+
+function syncCombinedRecords(){
+  const personalTagged = (Array.isArray(personalRecords) ? personalRecords : []).map(r => {
+    const memberEntries = applyPersonalMemberMerges(normalizeMemberEntries(r));
+    return {
+      ...r,
+      memberEntries,
+      members: memberEntries.map(m => m.nickname),
+      _source: "personal"
+    };
+  });
+  const manualTagged = (Array.isArray(manualRecords) ? manualRecords : []).map(r => {
+    const memberEntries = applyPersonalMemberMerges(normalizeMemberEntries(r));
+    return {
+      ...r,
+      memberEntries,
+      members: memberEntries.map(m => m.nickname),
+      _source: "manual"
+    };
+  });
+  records = [...personalTagged, ...manualTagged];
+}
+
+function initYearOptions(){
+  const sel = document.getElementById("dateYear");
+  if (!sel) return;
+  const curY = new Date().getFullYear();
+  const startY = Math.min(2015, curY - 10);
+  const endY = Math.max(2030, curY + 2);
+  const opts = ['<option value="">年を選択</option>'];
+  for (let y = endY; y >= startY; y--) {
+    opts.push(`<option value="${y}">${y}年</option>`);
+  }
+  sel.innerHTML = opts.join("");
+}
+
+function getPickerDate(){
+  const y = document.getElementById("dateYear").value;
+  const m = document.getElementById("dateMonth").value;
+  if (!y || !m) return "";
+  return normalizeYearMonth(`${y}-${m}`);
+}
+
+function setPickerDate(raw){
+  const norm = normalizeYearMonth(raw);
+  if (!norm) {
+    document.getElementById("dateYear").value = "";
+    document.getElementById("dateMonth").value = "";
+    return;
+  }
+  const [y, m] = norm.split("-");
+  const yearSel = document.getElementById("dateYear");
+  if (![...yearSel.options].some(o => o.value === y)) {
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = `${y}年`;
+    yearSel.appendChild(opt);
+  }
+  yearSel.value = y;
+  document.getElementById("dateMonth").value = m;
+}
+
+function updateFiscalPreview(){
+  const d = getPickerDate();
+  const fy = calcFiscalYear(d);
+  const el = document.getElementById("fiscalPreview");
+  if (el) {
+    el.textContent = fy ? `判定年度：${fy}年度（4月〜翌3月）` : "年と月を選択してください";
+  }
+}
+
+let cachedJsonPayload = null;
+
+async function fetchStaticJsonData(forceReload = false){
+  if (cachedJsonPayload && !forceReload) return cachedJsonPayload;
+  const url = forceReload ? `${DATA_JSON_URL}?t=${Date.now()}` : DATA_JSON_URL;
+  const res = await fetch(url, { cache: forceReload ? "no-store" : "default" });
+  if (!res.ok) {
+    throw new Error(`JSONファイル（${DATA_JSON_URL}）の読み込みに失敗しました（HTTP ${res.status}）。`);
+  }
+  let data = null;
+  try {
+    data = await res.json();
+  } catch (_) {
+    throw new Error("JSONファイルの形式が正しくありません。");
+  }
+  const rawRecords = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+  const rawMembers = Array.isArray(data?.members) ? data.members : [];
+  cachedJsonPayload = {
+    members: rawMembers,
+    records: rawRecords
+  };
+  return cachedJsonPayload;
+}
+
+function buildFallbackMembersFromRecords(rawRecords){
+  const map = new Map();
+  rawRecords.forEach(r => {
+    normalizeMemberEntries(r).forEach(m => {
+      if (m.id && !m.id.startsWith("nick:") && !map.has(m.id)) {
+        map.set(m.id, { id: m.id, nickname: m.nickname });
+      }
+    });
+  });
+  return [...map.values()];
+}
+
+async function checkMemberId(id){
+  const payload = await fetchStaticJsonData(false);
+  const memberList = payload.members.length
+    ? payload.members
+    : buildFallbackMembersFromRecords(payload.records);
+  const target = String(id || "").trim().toLowerCase();
+  const found = memberList.find(m => String(m.id || "").trim().toLowerCase() === target);
+  if (!found) return null;
+  return {
+    id: String(found.id).trim(),
+    nickname: String(found.nickname || found.id).trim()
+  };
+}
+
+async function loadRecordsFromJson(showAlert = false){
+  const status = document.getElementById("dbSyncStatus");
+  if (status) status.textContent = "JSONから読み込み中…";
+  try {
+    const payload = await fetchStaticJsonData(showAlert);
+    registeredMembers = payload.members;
+    catalogRecords = payload.records.map((r, i) => normalizeCatalogRecord(r, i));
+    syncCombinedRecords();
+    expandedStages.clear();
+    expandedAllBandStages.clear();
+    renderAll();
+    renderRecords();
+    renderAllBands();
+
+    const time = new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" });
+    if (status) status.textContent = `全バンド：${catalogRecords.length}曲 / 自分の記録：${records.length}曲（${time}）`;
+    if (showAlert) alert(`最新データを読み込みました（全バンド: ${catalogRecords.length}曲 / 自分の記録: ${records.length}曲）。`);
+  } catch (err) {
+    syncCombinedRecords();
+    renderAll();
+    renderRecords();
+    renderAllBands();
+    if (status) status.textContent = `読込エラー / 自分の記録：${records.length}曲`;
+    if (showAlert) alert(`データの読み込みに失敗しました：${err?.message || err}`);
+  }
+}
+
+async function unlockApp(member){
+  localStorage.setItem(AUTH_ID_KEY, member.id);
+  const displayNick = member.nickname || member.id;
+  localStorage.setItem(AUTH_NAME_KEY, displayNick);
+  if (!localStorage.getItem(USER_NAME_KEY)) {
+    localStorage.setItem(USER_NAME_KEY, displayNick);
+  }
+  document.body.classList.remove("auth-locked");
+  const screen = document.getElementById("loginScreen");
+  if (screen) screen.hidden = true;
+  const badge = document.getElementById("loginUserBadge");
+  const logout = document.getElementById("logoutBtn");
+  if (badge) { badge.textContent = `ログイン中：${displayNick}`; badge.style.display = "inline-block"; }
+  if (logout) logout.style.display = "inline-block";
+  await loadRecordsFromJson(false);
+}
+
+async function loginWithMemberId(event){
+  event.preventDefault();
+  const input = document.getElementById("memberIdInput");
+  const msg = document.getElementById("loginMessage");
+  const id = (input?.value || "").trim();
+  if (!id) { if (msg) msg.textContent = "IDを入力してください。"; return; }
+  if (msg) msg.textContent = "確認しています…";
+  const button = document.querySelector("#loginForm button[type=submit]");
+  if (button) button.disabled = true;
+  try {
+    const member = await checkMemberId(id);
+    if (!member) {
+      if (msg) msg.textContent = "登録されていないIDです。";
+      return;
+    }
+    if (msg) msg.textContent = "";
+    await unlockApp(member);
+  } catch (err) {
+    if (msg) msg.textContent = `ログインできませんでした：${err?.message || err}`;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function initMemberAuth(){
+  catalogRecords = [];
+  syncCombinedRecords();
+  document.body.classList.add("auth-locked");
+  const screen = document.getElementById("loginScreen");
+  if (screen) screen.hidden = false;
+  const badge = document.getElementById("loginUserBadge");
+  const logout = document.getElementById("logoutBtn");
+  if (badge) badge.style.display = "none";
+  if (logout) logout.style.display = "none";
+  const input = document.getElementById("memberIdInput");
+  if (input) { input.value = ""; }
+  const msg = document.getElementById("loginMessage");
+  if (msg) msg.textContent = "";
+}
+
+function logoutMember(){
+  localStorage.removeItem(AUTH_ID_KEY);
+  localStorage.removeItem(AUTH_NAME_KEY);
+  initMemberAuth();
+  const input = document.getElementById("memberIdInput");
+  if (input) input.focus();
+}
+
+function normalizeYearMonth(raw){
+  if (!raw) return "";
+  const s = String(raw).trim();
+  const m = s.match(/^(\d{4})\s*[-/.年]\s*(\d{1,2})/);
+  if (!m) return "";
+  const y = Number(m[1]);
+  const mo = Number(m[2]);
+  if (!y || mo < 1 || mo > 12) return "";
+  return `${y}-${String(mo).padStart(2, "0")}`;
+}
+
+function calcFiscalYear(dateStr){
+  const norm = normalizeYearMonth(dateStr);
+  if (!norm) return "";
+  const y = Number(norm.slice(0, 4));
+  const m = Number(norm.slice(5, 7));
+  return String(m >= 1 && m <= 3 ? y - 1 : y);
+}
+
+function getFiscalYear(r){
+  const norm = normalizeYearMonth(r.date);
+  if (norm) return calcFiscalYear(norm);
+  return r.fiscalYear || r.year || "";
+}
+
+function isGuerillaRecord(r){
+  return r.liveType === "guerilla";
+}
+
+function switchTab(tabName){
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.tab === tabName));
+  document.querySelectorAll(".panel").forEach(x => x.classList.toggle("active", x.id === tabName));
+  if (tabName === "records") renderRecords();
+  if (tabName === "add") updateFiscalPreview();
+  if (tabName === "allbands") renderAllBands();
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+}
+function unique(a){ return [...new Set(a.filter(Boolean))]; }
+function stageKey(r){
+  const d = normalizeYearMonth(r.date) || (r.date || "");
+  return [d, (r.liveName || "").trim(), (r.band || "").trim()].join("||");
+}
+
+function buildMemberCatalogMap(sourceRecords){
+  const map = new Map();
+  sourceRecords.forEach(r => {
+    normalizeMemberEntries(r).forEach(m => {
+      if (!map.has(m.id)) {
+        map.set(m.id, {
+          id: m.id,
+          nickname: m.nickname,
+          realName: m.realName || "",
+          count: 0
+        });
+      } else {
+        const cur = map.get(m.id);
+        if (!cur.realName && m.realName) cur.realName = m.realName;
+      }
+    });
+  });
+  groupByStage(sourceRecords).forEach(st => {
+    st.memberEntries.forEach(m => {
+      if (map.has(m.id)) {
+        map.get(m.id).count += 1;
+      }
+    });
+  });
+  return map;
+}
+
+function resolveMemberEntryFromInput(raw){
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+  const allEntries = [...catalogRecords, ...records].flatMap(r => normalizeMemberEntries(r));
+  const idMatch = s.match(/ID\s*[:：]\s*([A-Za-z0-9_-]+)/i);
+  if (idMatch) {
+    const foundById = allEntries.find(m => m.id.toLowerCase() === idMatch[1].toLowerCase());
+    if (foundById) return { ...foundById };
+  }
+  const exactId = allEntries.find(m => m.id.toLowerCase() === s.toLowerCase());
+  if (exactId) return { ...exactId };
+  const exactNick = allEntries.find(m => m.nickname === s);
+  if (exactNick) return { id: exactNick.id, nickname: exactNick.nickname, realName: exactNick.realName || "" };
+  return { id: `manual-nick:${s.toLowerCase()}`, nickname: s, realName: "" };
+}
+
+function pushMemberToDraft(entry){
+  if (!entry) return;
+  if (!membersDraft.some(m => m.id === entry.id)) {
+    membersDraft.push({
+      id: entry.id,
+      nickname: entry.nickname,
+      realName: entry.realName || ""
+    });
+  }
+}
+
+function addMember(){
+  const raw = document.getElementById("memberInput").value.trim();
+  if (!raw) return;
+  raw.split(/[,、，]/).map(s => s.trim()).filter(Boolean).forEach(x => {
+    const ent = resolveMemberEntryFromInput(x);
+    pushMemberToDraft(ent);
+  });
+  renderDraft();
+  document.getElementById("memberInput").value = "";
+}
+document.getElementById("memberInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); addMember(); }
+});
+function renderDraft(){
+  document.getElementById("memberList").innerHTML = membersDraft
+    .map((m, i) => {
+      const meta = formatMemberDistinctTag(m, false);
+      const metaHtml = meta ? `<span class="chip-meta">${esc(meta)}</span>` : "";
+      return `<span class="chip">${esc(m.nickname)}${metaHtml}<button type="button" onclick="membersDraft.splice(${i},1);renderDraft()">×</button></span>`;
+    })
+    .join("");
+}
+
+function parseSongLines(text, defaultArtist){
+  return text.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+    const m = line.match(/^(.+?)\s*(?:\||｜|／|\/)\s*(.+)$/);
+    if (m) return { artist: m[1].trim(), song: m[2].trim() };
+    return { artist: defaultArtist, song: line };
+  }).filter(item => item.song);
+}
+
+function updateSongPreview(){
+  const defaultArtist = document.getElementById("artist").value.trim();
+  const items = parseSongLines(document.getElementById("songs").value, defaultArtist);
+  const missingArtist = items.filter(x => !x.artist).length;
+  const el = document.getElementById("songPreview");
+  if (!el) return;
+  if (!items.length) {
+    el.textContent = "入力済み：0曲";
+    return;
+  }
+  el.textContent = missingArtist > 0
+    ? `入力済み：${items.length}曲（アーティスト未指定が${missingArtist}曲あります）`
+    : `入力済み：${items.length}曲`;
+}
+
+function updateEditModeUI(){
+  const isEditing = editingStageKey !== null;
+  document.getElementById("addFormTitle").textContent = isEditing ? "活動を編集（曲の一括編集対応・手元保存）" : "活動を追加（曲の一括入力対応・手元保存）";
+  document.getElementById("editBanner").style.display = isEditing ? "flex" : "none";
+  document.getElementById("keepOpts").style.display = isEditing ? "none" : "flex";
+  document.getElementById("submitRecordBtn").textContent = isEditing ? "変更を保存" : "まとめて登録";
+  document.getElementById("addTabBtn").textContent = isEditing ? "活動を追加（編集中）" : "活動を追加";
+}
+
+function startEditStage(encodedKey){
+  const key = decodeURIComponent(encodedKey);
+  const stageRecords = manualRecords.filter(r => stageKey(r) === key);
+  if (!stageRecords.length) {
+    alert("全バンドから追加したデータは記録一覧からの削除で管理できます。手動追加したデータのみ編集できます。");
+    return;
+  }
+
+  editingStageKey = key;
+  const first = stageRecords[0];
+  setPickerDate(first.date || "");
+  document.getElementById("isGuerilla").checked = isGuerillaRecord(first);
+  document.getElementById("liveName").value = (first.liveName || "").trim();
+  document.getElementById("band").value = (first.band || "").trim();
+
+  const artists = unique(stageRecords.map(r => (r.artist || "").trim()));
+  const commonArtist = artists.length === 1 ? artists[0] : "";
+  document.getElementById("artist").value = commonArtist;
+
+  const lines = stageRecords.map(r => {
+    const a = (r.artist || "").trim();
+    const s = (r.song || "").trim();
+    return commonArtist ? s : `${a} | ${s}`;
+  });
+  document.getElementById("songs").value = lines.join("\n");
+
+  const map = new Map();
+  stageRecords.flatMap(r => normalizeMemberEntries(r)).forEach(m => {
+    if (!map.has(m.id)) map.set(m.id, m);
+  });
+  membersDraft = [...map.values()];
+  renderDraft();
+  updateSongPreview();
+  updateFiscalPreview();
+  updateEditModeUI();
+  switchTab("add");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function cancelEditMode(){
+  editingStageKey = null;
+  updateEditModeUI();
+  clearForm(true);
+}
+
+function submitAddOrEdit(){
+  const date = getPickerDate();
+  const liveType = document.getElementById("isGuerilla").checked ? "guerilla" : "normal";
+  const liveName = document.getElementById("liveName").value.trim();
+  const band = document.getElementById("band").value.trim();
+  const defaultArtist = document.getElementById("artist").value.trim();
+  const items = parseSongLines(document.getElementById("songs").value, defaultArtist);
+
+  if (!date || !band) {
+    alert("コピー時期（年・月）とバンド名を入力してください。");
+    return;
+  }
+  if (!items.length) {
+    alert("曲名を1曲以上入力してください。");
+    return;
+  }
+  if (items.some(x => !x.artist)) {
+    alert("アーティスト名が空の曲があります。「基本のコピー元アーティスト」を入力するか、行ごとに「アーティスト | 曲名」形式で指定してください。");
+    return;
+  }
+
+  const fiscalYear = calcFiscalYear(date);
+  const isEditing = editingStageKey !== null;
+  const baseTime = Date.now();
+  const draftEntries = membersDraft.map(m => ({
+    id: m.id,
+    nickname: m.nickname,
+    realName: m.realName || ""
+  }));
+  const draftNicks = draftEntries.map(m => m.nickname);
+
+  const newItems = items.map((item, idx) => ({
+    id: `manual-${baseTime}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+    date,
+    year: date.slice(0, 4),
+    fiscalYear,
+    liveType,
+    liveName,
+    band,
+    artist: item.artist,
+    song: item.song,
+    memberEntries: draftEntries,
+    members: draftNicks
+  }));
+
+  if (isEditing) {
+    manualRecords = manualRecords.filter(r => stageKey(r) !== editingStageKey);
+    manualRecords.push(...newItems);
+    editingStageKey = null;
+    updateEditModeUI();
+    saveManualRecords();
+    syncCombinedRecords();
+    clearForm(true);
+    alert(`${newItems.length}曲の内容で記録を更新しました。`);
+  } else {
+    manualRecords.push(...newItems);
+    saveManualRecords();
+    syncCombinedRecords();
+    clearForm(false);
+    alert(`${newItems.length}曲の記録を自分の記録一覧に追加しました。`);
+  }
+
+  renderAll();
+  renderRecords();
+  renderAllBands();
+}
+
+function clearForm(forceAll){
+  const keepDate = !forceAll && editingStageKey === null && document.getElementById("keepDate").checked;
+  const keepLive = !forceAll && editingStageKey === null && document.getElementById("keepLive").checked;
+
+  if (!keepDate) setPickerDate("");
+  if (!keepLive) document.getElementById("liveName").value = "";
+  document.getElementById("isGuerilla").checked = false;
+  document.getElementById("band").value = "";
+  document.getElementById("artist").value = "";
+  document.getElementById("songs").value = "";
+  document.getElementById("memberInput").value = "";
+  membersDraft = [];
+  renderDraft();
+  updateSongPreview();
+  updateFiscalPreview();
+}
+
+function fiscalYears(){
+  return unique(records.map(getFiscalYear)).sort((a, b) => Number(b) - Number(a) || b.localeCompare(a, "ja"));
+}
+function countBy(arr){
+  const o = {};
+  arr.forEach(x => { o[x] = (o[x] || 0) + 1; });
+  return Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"));
+}
+
+function buildSongRankItems(sourceRecords){
+  return sourceRecords
+    .filter(r => !isUnregisteredSong(r.song))
+    .map(r => r.song + (r.artist ? " — " + r.artist : ""));
+}
+
+function countMembersById(stageList, excludeTopSelf = false){
+  const map = new Map();
+  stageList.forEach(st => {
+    const seenInStage = new Set();
+    (st.memberEntries || []).forEach(m => {
+      if (seenInStage.has(m.id)) return;
+      seenInStage.add(m.id);
+      if (!map.has(m.id)) {
+        map.set(m.id, { id: m.id, nickname: m.nickname, count: 0 });
+      }
+      map.get(m.id).count += 1;
+    });
+  });
+
+  const sorted = [...map.values()].sort(
+    (a, b) => b.count - a.count || a.nickname.localeCompare(b.nickname, "ja") || a.id.localeCompare(b.id)
+  );
+
+  const targetList = (excludeTopSelf && sorted.length > 0) ? sorted.slice(1) : sorted;
+
+  const nickIdSets = new Map();
+  targetList.forEach(val => {
+    if (!nickIdSets.has(val.nickname)) nickIdSets.set(val.nickname, new Set());
+    nickIdSets.get(val.nickname).add(val.id);
+  });
+
+  return targetList.map(item => {
+    const hasDupNick = (nickIdSets.get(item.nickname)?.size || 0) > 1;
+    const tag = formatMemberDistinctTag(item, false);
+    const label = (hasDupNick && tag) ? `${item.nickname} (${tag})` : item.nickname;
+    return [label, item.count];
+  });
+}
+
+function getCombinations(arr, k){
+  const res = [];
+  function backtrack(start, comb){
+    if (comb.length === k) {
+      res.push([...comb]);
+      return;
+    }
+    for (let i = start; i <= arr.length - (k - comb.length); i++) {
+      comb.push(arr[i]);
+      backtrack(i + 1, comb);
+      comb.pop();
+    }
+  }
+  backtrack(0, []);
+  return res;
+}
+
+function countMemberCombinations(stageList, mode = "2"){
+  const allMemberMap = buildMemberCatalogMap(catalogRecords);
+  const nickIdCount = new Map();
+  allMemberMap.forEach(m => {
+    nickIdCount.set(m.nickname, (nickIdCount.get(m.nickname) || 0) + 1);
+  });
+
+  const formatLabel = (m) => {
+    const hasDup = (nickIdCount.get(m.nickname) || 0) > 1;
+    const tag = formatMemberDistinctTag(m, false);
+    return (hasDup && tag) ? `${m.nickname}(${tag})` : m.nickname;
+  };
+
+  const comboCounts = new Map();
+  stageList.forEach(st => {
+    const uniqueMembers = [...new Map((st.memberEntries || []).map(m => [m.id, m])).values()]
+      .sort((a, b) => a.nickname.localeCompare(b.nickname, "ja") || a.id.localeCompare(b.id));
+
+    if (mode === "band") {
+      if (uniqueMembers.length < 4) return;
+      const key = uniqueMembers.map(m => m.id).join("||");
+      const label = uniqueMembers.map(formatLabel).join(" × ");
+      if (!comboCounts.has(key)) comboCounts.set(key, { label, count: 0 });
+      comboCounts.get(key).count += 1;
+    } else {
+      const k = Number(mode) || 2;
+      if (uniqueMembers.length < k) return;
+      getCombinations(uniqueMembers, k).forEach(sub => {
+        const key = sub.map(m => m.id).join("||");
+        const label = sub.map(formatLabel).join(" × ");
+        if (!comboCounts.has(key)) comboCounts.set(key, { label, count: 0 });
+        comboCounts.get(key).count += 1;
+      });
+    }
+  });
+
+  return [...comboCounts.values()]
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, "ja"))
+    .map(item => [item.label, item.count]);
+}
+
+function groupByStage(rs){
+  const map = new Map();
+  rs.forEach(r => {
+    const key = stageKey(r);
+    const fy = getFiscalYear(r);
+    const normDate = normalizeYearMonth(r.date) || (r.date || "");
+    if (!map.has(key)) {
+      map.set(key, {
+        key,
+        date: normDate,
+        year: normDate.slice(0, 4) || (r.year || ""),
+        fiscalYear: fy,
+        isGuerilla: isGuerillaRecord(r),
+        source: r._source || "",
+        liveName: (r.liveName || "").trim(),
+        band: (r.band || "").trim(),
+        artists: new Set(),
+        memberEntries: [],
+        memberEntryMap: new Map(),
+        members: new Set(),
+        songs: []
+      });
+    }
+    const g = map.get(key);
+    if (isGuerillaRecord(r)) g.isGuerilla = true;
+    if (r._source) g.source = r._source;
+    if (r.artist) g.artists.add(r.artist.trim());
+    const entries = r._source ? applyPersonalMemberMerges(normalizeMemberEntries(r)) : normalizeMemberEntries(r);
+    entries.forEach(m => {
+      if (!g.memberEntryMap.has(m.id)) {
+        g.memberEntryMap.set(m.id, m);
+        g.memberEntries.push(m);
+      }
+      if (m.nickname) g.members.add(m.nickname);
+    });
+    g.songs.push({
+      id: r.id,
+      artist: (r.artist || "").trim(),
+      song: (r.song || "").trim()
+    });
+  });
+  return [...map.values()];
+}
+
+function filteredDashboardRecords(){
+  const fy = document.getElementById("yearFilter").value;
+  const includeGuerilla = document.getElementById("includeGuerilla").checked;
+  return records.filter(r => {
+    if (fy !== "all" && getFiscalYear(r) !== fy) return false;
+    if (!includeGuerilla && isGuerillaRecord(r)) return false;
+    return true;
+  });
+}
+
+function renderAll(){
+  updateYearSelects();
+  const fy = document.getElementById("yearFilter").value;
+  const rankLimit = Number(document.getElementById("dashboardRankLimit")?.value || 10);
+  const includeGuerilla = document.getElementById("includeGuerilla").checked;
+  const excludeSelf = document.getElementById("excludeSelfMember")?.checked ?? true;
+  const rs = filteredDashboardRecords();
+  const stages = groupByStage(rs);
+  document.getElementById("dashboardScopeNote").textContent = includeGuerilla
+    ? "ゲリラライブ含む・4月〜翌3月年度"
+    : "ゲリラライブ除く・4月〜翌3月年度";
+
+  document.getElementById("artistRankTitle").textContent = `コピーしたアーティスト TOP${rankLimit}（出演回数）`;
+  document.getElementById("memberRankTitle").textContent = `一緒に組んだメンバー TOP${rankLimit}（出演回数）`;
+  document.getElementById("songRankTitle").textContent = `コピーした曲 TOP${rankLimit}`;
+
+  const stageArtists = [];
+  stages.forEach(st => {
+    st.artists.forEach(a => stageArtists.push(a));
+  });
+
+  const artistAll = countBy(stageArtists);
+  const allMemberCounts = countMembersById(stages, false);
+  const memberAll = countMembersById(stages, excludeSelf);
+  const songAll = countBy(buildSongRankItems(rs));
+  const yc = countBy(stages.map(st => st.fiscalYear).filter(Boolean)).sort((a, b) => Number(a[0]) - Number(b[0]));
+
+  const coMemberCount = excludeSelf ? Math.max(0, allMemberCounts.length - 1) : allMemberCounts.length;
+
+  latestDashboardStats = {
+    fyLabel: fy === "all" ? "全年度" : `${fy}年度`,
+    includeGuerilla,
+    stageCount: stages.length,
+    songCount: rs.length,
+    artistCount: unique(rs.map(r => r.artist)).length,
+    memberCount: coMemberCount,
+    fiscalYearCount: unique(rs.map(getFiscalYear)).length,
+    artistTop: artistAll.slice(0, 10),
+    memberTop: memberAll.slice(0, 10),
+    songTop: songAll.slice(0, 10),
+    yearCounts: yc
+  };
+
+  const kpiMeta = [
+    ["バンド出演回数", stages.length, "LIVE"],
+    ["コピー曲数", rs.length, "SONG"],
+    ["アーティスト数", unique(rs.map(r => r.artist)).length, "ART"],
+    [excludeSelf ? "共演メンバー数" : "参加メンバー数", coMemberCount, "MEM"],
+    ["活動年度数", unique(rs.map(getFiscalYear)).length, "YEAR"]
+  ];
+  document.getElementById("cards").innerHTML = kpiMeta.map(x => `
+    <div class="card">
+      <div class="card-top"><span class="label">${x[0]}</span><span class="card-icon">${x[2]}</span></div>
+      <div class="num">${x[1]}</div>
+    </div>
+  `).join("");
+
+  rank("artistRank", artistAll.slice(0, rankLimit));
+  rank("memberRank", memberAll.slice(0, rankLimit));
+  rank("songRank", songAll.slice(0, rankLimit));
+
+  const max = Math.max(1, ...yc.map(x => x[1]));
+  document.getElementById("yearChart").innerHTML = yc.length
+    ? yc.map(x => `<div class="barrow"><span>${x[0]}年度</span><div class="bar"><i style="width:${x[1] / max * 100}%"></i></div><b>${x[1]}</b></div>`).join("")
+    : `<div class="empty">データがありません</div>`;
+}
+
+function rank(id, data){
+  if (!data.length) {
+    document.getElementById(id).innerHTML = `<div class="empty">データがありません</div>`;
+    return;
+  }
+  let currentRank = 1;
+  const rows = data.map((x, i) => {
+    if (i > 0 && x[1] < data[i - 1][1]) currentRank = i + 1;
+    const medalClass = currentRank === 1 ? " r1" : currentRank === 2 ? " r2" : currentRank === 3 ? " r3" : "";
+    return `<tr><td><span class="rank-num${medalClass}">${currentRank}</span></td><td>${esc(x[0])}</td><td class="rank-count">${x[1]}</td></tr>`;
+  }).join("");
+  document.getElementById(id).innerHTML = `<div class="rank-scroll"><table><tr><th>順位</th><th>項目</th><th>回数</th></tr>${rows}</table></div>`;
+}
+
+function openShareDialog(){
+  document.getElementById("shareUserName").value = localStorage.getItem(USER_NAME_KEY) || "";
+  drawShareCard();
+  const shareBtn = document.getElementById("nativeShareBtn");
+  shareBtn.style.display = (navigator.share && navigator.canShare) ? "inline-block" : "none";
+  document.getElementById("shareDialog").showModal();
+}
+function onShareNameInput(){
+  localStorage.setItem(USER_NAME_KEY, document.getElementById("shareUserName").value);
+  drawShareCard();
+}
+function closeShareDialog(){ document.getElementById("shareDialog").close(); }
+
+function roundRectPath(ctx, x, y, w, h, r){
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+}
+function drawTruncatedText(ctx, text, x, y, maxWidth){
+  let s = String(text || "");
+  if (ctx.measureText(s).width <= maxWidth) { ctx.fillText(s, x, y); return; }
+  while (s.length > 1 && ctx.measureText(s + "…").width > maxWidth) s = s.slice(0, -1);
+  ctx.fillText(s + "…", x, y);
+}
+function drawLargeRankCardBox(ctx, title, unitLabel, items, x, y, w, h, theme, isTop10){
+  ctx.fillStyle = theme.card;
+  ctx.strokeStyle = theme.border;
+  ctx.lineWidth = 2.5;
+  roundRectPath(ctx, x, y, w, h, 24);
+  ctx.fill();
+  ctx.stroke();
+
+  const titleSize = isTop10 ? 25 : 28;
+  const headerY = y + (isTop10 ? 46 : 52);
+  ctx.fillStyle = theme.accent;
+  ctx.font = `800 ${titleSize}px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif`;
+  ctx.fillText(title, x + 34, headerY);
+
+  if (!items.length) {
+    ctx.fillStyle = theme.muted;
+    ctx.font = "600 26px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+    ctx.fillText("データがありません", x + 34, headerY + 62);
+    return;
+  }
+
+  const maxVal = Math.max(1, ...items.map(it => it[1]));
+  const innerX = x + 34;
+  const innerW = w - 68;
+  const listTop = y + (isTop10 ? 68 : 80);
+  const availH = h - (isTop10 ? 84 : 102);
+  const rowH = Math.floor(availH / items.length);
+  const barGap = isTop10 ? 6 : 10;
+  const barH = Math.max(28, rowH - barGap);
+  const fontSize = isTop10 ? 25 : 30;
+
+  let currentRank = 1;
+  items.forEach((item, idx) => {
+    if (idx > 0 && item[1] < items[idx - 1][1]) currentRank = idx + 1;
+    const ry = listTop + idx * rowH;
+    const ratio = item[1] / maxVal;
+    ctx.fillStyle = currentRank === 1 ? theme.highlightBar : theme.barFill;
+    roundRectPath(ctx, innerX, ry, Math.max(64, innerW * ratio), barH, 12);
+    ctx.fill();
+
+    const textY = ry + barH / 2 + Math.round(fontSize * 0.36);
+    ctx.fillStyle = currentRank === 1 ? theme.accent : theme.muted;
+    ctx.font = `800 ${fontSize}px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif`;
+    ctx.fillText(`#${currentRank}`, innerX + 16, textY);
+
+    ctx.fillStyle = theme.text;
+    ctx.font = `${currentRank === 1 ? 800 : 600} ${fontSize}px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif`;
+    drawTruncatedText(ctx, item[0], innerX + (isTop10 ? 78 : 90), textY, innerW - (isTop10 ? 185 : 210));
+
+    ctx.fillStyle = currentRank === 1 ? theme.accent : theme.sub;
+    ctx.font = `800 ${fontSize}px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif`;
+    ctx.textAlign = "right";
+    ctx.fillText(`${item[1]}${unitLabel}`, innerX + innerW - 16, textY);
+    ctx.textAlign = "left";
+  });
+}
+function drawShareCard(){
+  const canvas = document.getElementById("shareCanvas");
+  const ctx = canvas.getContext("2d");
+  const st = latestDashboardStats || {
+    fyLabel: "全年度", includeGuerilla: true, stageCount: 0, songCount: 0, artistCount: 0, memberCount: 0,
+    artistTop: [], memberTop: []
+  };
+  const userName = (document.getElementById("shareUserName").value || "").trim();
+  const topLimit = Number(document.getElementById("shareTopLimit").value) || 10;
+  const hideMembers = document.getElementById("hideMembersInImage").checked;
+  const isDark = document.getElementById("darkCardTheme").checked;
+
+  const theme = isDark ? {
+    bg1: "#090d16", bg2: "#131c2e", card: "rgba(22,32,50,.96)", border: "rgba(56,189,248,.28)",
+    text: "#f8fafc", sub: "#cbd5e1", muted: "#94a3b8", accent: "#38bdf8",
+    pillBg: "rgba(56,189,248,.18)", pillText: "#7dd3fc",
+    barFill: "rgba(148, 163, 184, 0.13)", highlightBar: "rgba(56, 189, 248, 0.24)"
+  } : {
+    bg1: "#eef2ff", bg2: "#f0f9ff", card: "rgba(255,255,255,.97)", border: "#cbd5e1",
+    text: "#0f172a", sub: "#334155", muted: "#64748b", accent: "#2563eb",
+    pillBg: "#dbeafe", pillText: "#1d4ed8",
+    barFill: "rgba(148, 163, 184, 0.14)", highlightBar: "rgba(37, 99, 235, 0.15)"
+  };
+
+  const W = 1080, H = 1560, pad = 56, contentW = W - pad * 2;
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, theme.bg1);
+  grad.addColorStop(1, theme.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = theme.accent;
+  ctx.font = "800 21px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+  ctx.fillText("BAND HISTORY  //  ACTIVITY REPORT", pad, 78);
+
+  if (userName) {
+    const badgeText = `PLAYER: ${userName}`;
+    ctx.font = "700 22px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+    const pillW = Math.min(480, ctx.measureText(badgeText).width + 40);
+    roundRectPath(ctx, W - pad - pillW, 48, pillW, 42, 999);
+    ctx.fillStyle = theme.pillBg;
+    ctx.fill();
+    ctx.fillStyle = theme.pillText;
+    drawTruncatedText(ctx, badgeText, W - pad - pillW + 20, 77, pillW - 40);
+  }
+
+  ctx.fillStyle = theme.text;
+  ctx.font = "800 46px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+  drawTruncatedText(ctx, userName ? `${userName}の${st.fyLabel}バンド活動まとめ` : `${st.fyLabel} バンド活動まとめ`, pad, 138, contentW);
+
+  ctx.fillStyle = theme.sub;
+  ctx.font = "600 22px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+  ctx.fillText(st.includeGuerilla ? "対象：通常ライブ ＋ 合宿ゲリラ（4月〜翌3月年度）" : "対象：通常ライブのみ（4月〜翌3月年度）", pad, 178);
+
+  const kpis = hideMembers ? [
+    ["出演回数", `${st.stageCount}回`],
+    ["コピー曲数", `${st.songCount}曲`],
+    ["アーティスト数", `${st.artistCount}組`]
+  ] : [
+    ["出演回数", `${st.stageCount}回`],
+    ["コピー曲数", `${st.songCount}曲`],
+    ["アーティスト", `${st.artistCount}組`],
+    ["共演メンバー", `${st.memberCount}人`]
+  ];
+  const gap = 16, cardW = (contentW - gap * (kpis.length - 1)) / kpis.length;
+  kpis.forEach(([label, val], i) => {
+    const cx = pad + i * (cardW + gap);
+    ctx.fillStyle = theme.card;
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 2.5;
+    roundRectPath(ctx, cx, 206, cardW, 120, 20);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = theme.muted;
+    ctx.font = "700 20px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+    ctx.fillText(label, cx + 22, 246);
+
+    ctx.fillStyle = theme.text;
+    ctx.font = "800 38px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+    ctx.fillText(val, cx + 22, 300);
+  });
+
+  const areaTop = 350, areaBottom = 1482;
+  const artists = st.artistTop.slice(0, topLimit);
+  const members = st.memberTop.slice(0, topLimit);
+  const isTop10 = topLimit > 5;
+
+  if (hideMembers) {
+    drawLargeRankCardBox(ctx, `よくコピーしたアーティスト TOP${topLimit}`, "回", artists, pad, areaTop, contentW, areaBottom - areaTop, theme, isTop10);
+  } else {
+    const cardGap = 22;
+    const eachH = Math.floor((areaBottom - areaTop - cardGap) / 2);
+    drawLargeRankCardBox(ctx, `よくコピーしたアーティスト TOP${topLimit}`, "回", artists, pad, areaTop, contentW, eachH, theme, isTop10);
+    drawLargeRankCardBox(ctx, `一緒に組んだメンバー TOP${topLimit}`, "回", members, pad, areaTop + eachH + cardGap, contentW, eachH, theme, isTop10);
+  }
+
+  ctx.fillStyle = theme.muted;
+  ctx.font = "600 20px -apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif";
+  ctx.fillText(userName ? `Band History — ${userName}` : "Band History", pad, 1524);
+  ctx.textAlign = "right";
+  ctx.fillText("4月〜翌3月 年度集計", W - pad, 1524);
+  ctx.textAlign = "left";
+}
+function getShareFileName(){
+  const fyLabel = (latestDashboardStats?.fyLabel || "all").replace(/\s+/g, "");
+  const userName = (document.getElementById("shareUserName")?.value || "").trim().replace(/[\\/:*?"<>|\s]+/g, "_");
+  return userName ? `band-history-${userName}-${fyLabel}.png` : `band-history-${fyLabel}.png`;
+}
+function downloadShareImage(){
+  const canvas = document.getElementById("shareCanvas");
+  const link = document.createElement("a");
+  link.download = getShareFileName();
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+async function shareImageNative(){
+  const canvas = document.getElementById("shareCanvas");
+  if (!navigator.share || !canvas.toBlob) { downloadShareImage(); return; }
+  canvas.toBlob(async blob => {
+    if (!blob) return;
+    const file = new File([blob], getShareFileName(), { type: "image/png" });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: `${latestDashboardStats?.fyLabel || ""} バンド活動まとめ` });
+      } else {
+        downloadShareImage();
+      }
+    } catch (e) {
+      if (e && e.name !== "AbortError") downloadShareImage();
+    }
+  }, "image/png");
+}
+
+function updateYearSelects(){
+  const ys = fiscalYears();
+  const old1 = document.getElementById("yearFilter").value;
+  const old2 = document.getElementById("recordYear").value;
+  document.getElementById("yearFilter").innerHTML = '<option value="all">全年度</option>' + ys.map(y => `<option value="${esc(y)}">${esc(y)}年度</option>`).join("");
+  document.getElementById("recordYear").innerHTML = '<option value="all">全年度</option>' + ys.map(y => `<option value="${esc(y)}">${esc(y)}年度</option>`).join("");
+  if (ys.includes(old1)) document.getElementById("yearFilter").value = old1;
+  if (ys.includes(old2)) document.getElementById("recordYear").value = old2;
+}
+
+// ===== メンバー個別統合（自分の画面専用） =====
+function updateMergeBadge(){
+  const badge = document.getElementById("mergeRuleCountBadge");
+  if (!badge) return;
+  const count = Object.keys(memberMergeMap).length;
+  if (count > 0) {
+    badge.textContent = String(count);
+    badge.style.display = "inline-block";
+  } else {
+    badge.style.display = "none";
+  }
+}
+
+function toggleMergeDrawer(forceState){
+  const drawer = document.getElementById("memberMergeDrawer");
+  const btn = document.getElementById("toggleMergeDrawerBtn");
+  if (!drawer || !btn) return;
+  const nextOpen = typeof forceState === "boolean" ? forceState : drawer.style.display === "none";
+  drawer.style.display = nextOpen ? "block" : "none";
+  btn.classList.toggle("active-toggle", nextOpen);
+  if (nextOpen) renderMergeDrawer();
+}
+
+function renderMergeDrawer(){
+  updateMergeBadge();
+  const srcSel = document.getElementById("mergeSourceSelect");
+  const tgtSel = document.getElementById("mergeTargetSelect");
+  const rulesBox = document.getElementById("mergeRulesContainer");
+  if (!srcSel || !tgtSel || !rulesBox) return;
+
+  const rawPersonalEntries = [...personalRecords, ...manualRecords].flatMap(r => normalizeMemberEntries(r));
+  const catalogEntries = catalogRecords.flatMap(r => normalizeMemberEntries(r));
+  const candidateMap = new Map();
+  [...rawPersonalEntries, ...catalogEntries].forEach(m => {
+    if (!candidateMap.has(m.id)) {
+      candidateMap.set(m.id, m);
+    }
+  });
+
+  const sortedMembers = [...candidateMap.values()].sort(
+    (a, b) => a.nickname.localeCompare(b.nickname, "ja") || a.id.localeCompare(b.id)
+  );
+
+  const optionHtml = ['<option value="">メンバーを選択...</option>'].concat(
+    sortedMembers.map(m => {
+      const tag = formatMemberDistinctTag(m, false);
+      const label = tag ? `${m.nickname} (${tag})` : m.nickname;
+      return `<option value="${esc(m.id)}">${esc(label)}</option>`;
+    })
+  ).join("");
+
+  srcSel.innerHTML = optionHtml;
+  tgtSel.innerHTML = optionHtml;
+
+  const entries = Object.entries(memberMergeMap);
+  if (!entries.length) {
+    rulesBox.innerHTML = '<span class="small">現在設定されている統合ルールはありません。</span>';
+    return;
+  }
+
+  rulesBox.innerHTML = entries.map(([srcId, tgtId]) => {
+    const srcInfo = candidateMap.get(srcId) || { id: srcId, nickname: srcId };
+    const tgtInfo = candidateMap.get(tgtId) || { id: tgtId, nickname: tgtId };
+    const srcTag = formatMemberDistinctTag(srcInfo, false);
+    const tgtTag = formatMemberDistinctTag(tgtInfo, false);
+    const srcLabel = srcTag ? `${srcInfo.nickname} (${srcTag})` : srcInfo.nickname;
+    const tgtLabel = tgtTag ? `${tgtInfo.nickname} (${tgtTag})` : tgtInfo.nickname;
+    return `<span class="merge-rule-chip">
+      <span>${esc(srcLabel)}</span>
+      <strong>→</strong>
+      <span>${esc(tgtLabel)}</span>
+      <button type="button" title="統合を解除" onclick="removeMemberMergeRule('${encodeURIComponent(srcId)}')">×</button>
+    </span>`;
+  }).join("");
+}
+
+function addMemberMergeRule(){
+  const srcId = document.getElementById("mergeSourceSelect")?.value || "";
+  const tgtId = document.getElementById("mergeTargetSelect")?.value || "";
+  if (!srcId || !tgtId) {
+    alert("統合元と統合先の両方のメンバーを選択してください。");
+    return;
+  }
+  if (srcId === tgtId) {
+    alert("同じメンバー同士は統合できません。");
+    return;
+  }
+  const resolvedTarget = resolveMergedMemberId(tgtId);
+  if (resolvedTarget === srcId) {
+    alert("循環する統合ルールは設定できません。");
+    return;
+  }
+  memberMergeMap[srcId] = resolvedTarget;
+  Object.keys(memberMergeMap).forEach(k => {
+    if (memberMergeMap[k] === srcId) {
+      memberMergeMap[k] = resolvedTarget;
+    }
+  });
+  saveMemberMergeMap();
+  syncCombinedRecords();
+  renderMergeDrawer();
+  renderAll();
+  renderRecords();
+}
+
+function removeMemberMergeRule(encodedSrcId){
+  const srcId = decodeURIComponent(encodedSrcId);
+  delete memberMergeMap[srcId];
+  saveMemberMergeMap();
+  syncCombinedRecords();
+  renderMergeDrawer();
+  renderAll();
+  renderRecords();
+}
+
+function toggleShowAllSongs(checked){
+  if (checked) {
+    const fy = document.getElementById("recordYear").value;
+    const rs = records.filter(r => fy === "all" || getFiscalYear(r) === fy);
+    groupByStage(rs).forEach(st => expandedStages.add(st.key));
+  } else {
+    expandedStages.clear();
+  }
+  renderRecords();
+}
+function toggleStageSongs(encodedKey){
+  const key = decodeURIComponent(encodedKey);
+  if (expandedStages.has(key)) expandedStages.delete(key);
+  else expandedStages.add(key);
+  renderRecords();
+}
+function sortStages(list, sortKey){
+  const arr = [...list];
+  arr.sort((a, b) => {
+    const da = normalizeYearMonth(a.date) || a.date || "";
+    const db = normalizeYearMonth(b.date) || b.date || "";
+    if (sortKey === "date-desc") return db.localeCompare(da) || a.band.localeCompare(b.band, "ja");
+    if (sortKey === "date-asc") return da.localeCompare(db) || a.band.localeCompare(b.band, "ja");
+    if (sortKey === "band-asc") return a.band.localeCompare(b.band, "ja") || db.localeCompare(da);
+    if (sortKey === "live-asc") return (a.liveName || "zzzz").localeCompare(b.liveName || "zzzz", "ja") || db.localeCompare(da);
+    if (sortKey === "songs-desc") return b.songs.length - a.songs.length || db.localeCompare(da);
+    return 0;
+  });
+  return arr;
+}
+function renderRecords(){
+  updateYearSelects();
+  updateMergeBadge();
+  const q = (document.getElementById("search").value || "").toLowerCase();
+  const fy = document.getElementById("recordYear").value;
+  const sortKey = document.getElementById("sortBy").value;
+  const showAll = document.getElementById("showAllSongs").checked;
+
+  const filteredRecords = records.filter(r => {
+    if (fy !== "all" && getFiscalYear(r) !== fy) return false;
+    if (!q) return true;
+    const rFy = getFiscalYear(r);
+    const gTag = isGuerillaRecord(r) ? "ゲリラ" : "";
+    const entries = applyPersonalMemberMerges(normalizeMemberEntries(r));
+    const hay = [
+      r.date,
+      rFy ? rFy + "年度" : "",
+      gTag,
+      r.liveName || "",
+      r.band,
+      r.artist,
+      r.song,
+      ...entries.map(m => `${m.nickname} ${m.id}`)
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  const stages = sortStages(groupByStage(filteredRecords), sortKey);
+  document.getElementById("recordTable").innerHTML = stages.length
+    ? `<table><tr><th>削除</th><th>時期 / 年度</th><th>ライブ名</th><th>バンド</th><th>アーティスト</th><th>曲数</th><th>メンバー</th><th>操作</th></tr>${stages.map(st => {
+        const encKey = encodeURIComponent(st.key);
+        const isOpen = showAll || expandedStages.has(st.key);
+        const artistText = [...st.artists].join(", ");
+        const memberText = st.memberEntries.map(m => m._mergedFrom ? `${m.nickname} [統合]` : m.nickname).join(", ");
+        const liveCell = st.isGuerilla
+          ? `${esc(st.liveName || "合宿ゲリラ")} <span class="badge guerilla">ゲリラ</span>`
+          : esc(st.liveName || "-");
+        const originBadge = st.source === "manual" ? ` <span class="badge local">手元追加</span>` : "";
+        const songListHtml = isOpen
+          ? `<ul class="song-sublist">${st.songs.map(s => `<li>${esc(s.song)} <span class="small">(${esc(s.artist)})</span></li>`).join("")}</ul>`
+          : "";
+        const actionCell = st.source === "manual"
+          ? `<button class="btn sm" type="button" onclick="startEditStage('${encKey}')">編集</button> <button class="btn danger sm" type="button" onclick="deletePersonalOrManualStage('${encKey}')">削除</button>`
+          : `<button class="btn danger sm" type="button" onclick="deletePersonalOrManualStage('${encKey}')">削除</button>`;
+        return `<tr>
+          <td><input type="checkbox" class="rowCheck" value="${encKey}"></td>
+          <td>${esc(st.date)}<div class="small">${esc(st.fiscalYear)}年度</div></td>
+          <td>${liveCell}</td>
+          <td><strong>${esc(st.band)}</strong>${originBadge}</td>
+          <td>${esc(artistText)}</td>
+          <td>${st.songs.length}曲 <button class="btn sm" type="button" onclick="toggleStageSongs('${encKey}')">${isOpen ? "隠す" : "曲を見る"}</button>${songListHtml}</td>
+          <td>${esc(memberText)}</td>
+          <td style="white-space:nowrap">${actionCell}</td>
+        </tr>`;
+      }).join("")}</table>`
+    : `<div class="empty">該当する記録がありません。「全バンド」タブから出演したバンドを追加するか、「活動を追加」から入力してください。</div>`;
+}
+
+function deletePersonalOrManualStage(encodedKey){
+  const key = decodeURIComponent(encodedKey);
+  const target = records.filter(r => stageKey(r) === key);
+  if (!target.length) return;
+  const first = target[0];
+  if (confirm(`「${first.date}（${getFiscalYear(first)}年度）/ ${first.band}（${target.length}曲）」を記録一覧から削除しますか？`)) {
+    personalRecords = personalRecords.filter(r => stageKey(r) !== key);
+    manualRecords = manualRecords.filter(r => stageKey(r) !== key);
+    savePersonalRecords();
+    saveManualRecords();
+    syncCombinedRecords();
+    expandedStages.delete(key);
+    if (editingStageKey === key) cancelEditMode();
+    renderAll();
+    renderRecords();
+    renderAllBands();
+  }
+}
+
+function deleteSelected(){
+  const encodedKeys = [...document.querySelectorAll(".rowCheck:checked")].map(cb => cb.value);
+  if (!encodedKeys.length) {
+    alert("削除するバンドにチェックを入れてください。");
+    return;
+  }
+  const keys = new Set(encodedKeys.map(k => decodeURIComponent(k)));
+  if (confirm(`選択した${keys.size}件のバンド記録を削除しますか？`)) {
+    personalRecords = personalRecords.filter(r => !keys.has(stageKey(r)));
+    manualRecords = manualRecords.filter(r => !keys.has(stageKey(r)));
+    savePersonalRecords();
+    saveManualRecords();
+    syncCombinedRecords();
+    keys.forEach(k => {
+      expandedStages.delete(k);
+      if (editingStageKey === k) cancelEditMode();
+    });
+    renderAll();
+    renderRecords();
+    renderAllBands();
+  }
+}
+
+function getFrequentValues(arr){
+  const counts = new Map();
+  arr.forEach(v => {
+    const s = String(v || "").trim();
+    if (s) counts.set(s, (counts.get(s) || 0) + 1);
+  });
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja")).map(x => x[0]);
+}
+function attachPrefixAutocomplete(inputId, getCandidates, options = {}){
+  const input = document.getElementById(inputId);
+  if (!input) return;
+  const wrap = input.parentElement;
+  const list = document.createElement("div");
+  list.className = "ac-list";
+  wrap.appendChild(list);
+
+  let activeIndex = -1;
+  let currentMatches = [];
+
+  function closeList(){
+    list.classList.remove("open");
+    list.innerHTML = "";
+    activeIndex = -1;
+    currentMatches = [];
+  }
+  function updateList(){
+    let raw = input.value;
+    if (options.commaSeparated) {
+      const parts = raw.split(/[,、，]/);
+      raw = parts[parts.length - 1];
+    }
+    const query = raw.trim().toLowerCase();
+    if (!query) { closeList(); return; }
+    const candidates = getCandidates().map(c => typeof c === "object"
+      ? {
+          label: String(c.label ?? ""),
+          subLabel: String(c.subLabel ?? ""),
+          value: String(c.value ?? c.label ?? ""),
+          id: String(c.id ?? ""),
+          rawObj: c.rawObj || null
+        }
+      : { label: String(c), subLabel: "", value: String(c), id: "", rawObj: null }
+    );
+    const maxItems = options.maxItems || 5;
+    currentMatches = candidates.filter(c =>
+      c.label.toLowerCase().startsWith(query) ||
+      (c.id && c.id.toLowerCase().startsWith(query))
+    ).slice(0, maxItems);
+    if (!currentMatches.length) { closeList(); return; }
+    activeIndex = -1;
+    list.innerHTML = currentMatches.map((item, idx) => {
+      const subHtml = item.subLabel ? `<span class="ac-item-sub">${esc(item.subLabel)}</span>` : "";
+      return `<div class="ac-item" data-idx="${idx}"><span>${esc(item.label)}</span>${subHtml}</div>`;
+    }).join("");
+    list.classList.add("open");
+  }
+  function selectItem(itemObj){
+    if (options.customSelect) {
+      options.customSelect(input, itemObj);
+    } else {
+      const val = itemObj.value;
+      if (options.commaSeparated) {
+        const parts = input.value.split(/[,、，]/);
+        parts[parts.length - 1] = val;
+        input.value = parts.map(s => s.trim()).filter(Boolean).join(", ");
+      } else {
+        input.value = val;
+      }
+    }
+    closeList();
+    if (options.onSelect) options.onSelect(itemObj);
+  }
+  input.addEventListener("input", updateList);
+  input.addEventListener("focus", updateList);
+  input.addEventListener("blur", () => setTimeout(closeList, 150));
+  input.addEventListener("keydown", e => {
+    if (!list.classList.contains("open")) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % currentMatches.length;
+      [...list.children].forEach((el, i) => el.classList.toggle("active", i === activeIndex));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + currentMatches.length) % currentMatches.length;
+      [...list.children].forEach((el, i) => el.classList.toggle("active", i === activeIndex));
+    } else if (e.key === "Enter" && activeIndex >= 0) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      selectItem(currentMatches[activeIndex]);
+    } else if (e.key === "Escape") {
+      closeList();
+    }
+  });
+  list.addEventListener("mousedown", e => {
+    const item = e.target.closest(".ac-item");
+    if (item) {
+      e.preventDefault();
+      selectItem(currentMatches[Number(item.dataset.idx)]);
+    }
+  });
+}
+
+attachPrefixAutocomplete("band", () => getFrequentValues([...catalogRecords, ...records].map(r => r.band)));
+attachPrefixAutocomplete("liveName", () => getFrequentValues([...catalogRecords, ...records].map(r => r.liveName)));
+attachPrefixAutocomplete("artist", () => getFrequentValues([...catalogRecords, ...records].map(r => r.artist)), { onSelect: updateSongPreview });
+
+// 活動追加のメンバー候補：IDを明示して同ニックネームを区別
+attachPrefixAutocomplete("memberInput", () => {
+  const map = buildMemberCatalogMap([...catalogRecords, ...records]);
+  return [...map.values()]
+    .sort((a, b) => b.count - a.count || a.nickname.localeCompare(b.nickname, "ja") || a.id.localeCompare(b.id))
+    .map(m => ({
+      label: m.nickname,
+      subLabel: formatMemberDistinctTag(m, false) || `出演${m.count}回`,
+      value: m.nickname,
+      id: m.id,
+      rawObj: m
+    }));
+}, {
+  commaSeparated: true,
+  maxItems: 8,
+  customSelect: (input, itemObj) => {
+    if (itemObj.rawObj) {
+      pushMemberToDraft(itemObj.rawObj);
+      renderDraft();
+    }
+    const parts = input.value.split(/[,、，]/);
+    parts.pop();
+    input.value = parts.map(s => s.trim()).filter(Boolean).join(", ");
+  }
+});
+
+function setAllBandsViewMode(mode){
+  allBandsViewMode = mode;
+  document.getElementById("allbandsModeStage").classList.toggle("active", mode === "stage");
+  document.getElementById("allbandsModeCard").classList.toggle("active", mode === "cards");
+  renderAllBands();
+}
+
+function toggleAllBandsStageSongs(encodedKey){
+  const key = decodeURIComponent(encodedKey);
+  if (expandedAllBandStages.has(key)) expandedAllBandStages.delete(key);
+  else expandedAllBandStages.add(key);
+  renderAllBands();
+}
+
+function toggleAllBandsRankingDrawer(forceState){
+  const drawer = document.getElementById("allbandsRankDrawer");
+  const btn = document.getElementById("toggleAllBandsRankBtn");
+  if (!drawer || !btn) return;
+  const nextOpen = typeof forceState === "boolean" ? forceState : drawer.style.display === "none";
+  drawer.style.display = nextOpen ? "block" : "none";
+  btn.textContent = nextOpen ? "集計ランキングを閉じる" : "集計ランキングを表示";
+  btn.classList.toggle("active-toggle", nextOpen);
+}
+
+function toggleAdvancedSearchPanel(forceState){
+  const panel = document.getElementById("advSearchPanel");
+  const btn = document.getElementById("advSearchToggleBtn");
+  if (!panel || !btn) return;
+  const nextOpen = typeof forceState === "boolean" ? forceState : panel.style.display === "none";
+  panel.style.display = nextOpen ? "block" : "none";
+  btn.classList.toggle("active-toggle", nextOpen);
+}
+
+function getAdvancedSearchFilters(){
+  return {
+    band: (document.getElementById("advBand")?.value || "").trim().toLowerCase(),
+    artist: (document.getElementById("advArtist")?.value || "").trim().toLowerCase(),
+    song: (document.getElementById("advSong")?.value || "").trim().toLowerCase(),
+    live: (document.getElementById("advLive")?.value || "").trim().toLowerCase(),
+    member: (document.getElementById("advMember")?.value || "").trim().toLowerCase()
+  };
+}
+
+function updateAdvancedSearchBadge(adv){
+  const count = Object.values(adv).filter(Boolean).length;
+  const badge = document.getElementById("advActiveBadge");
+  if (!badge) return;
+  if (count > 0) {
+    badge.textContent = String(count);
+    badge.style.display = "inline-block";
+  } else {
+    badge.style.display = "none";
+  }
+}
+
+function clearAdvancedSearch(){
+  ["advBand", "advArtist", "advSong", "advLive", "advMember"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  renderAllBands();
+}
+
+function memberMatchesFilter(memberEntries, selectedId, nickText){
+  if (selectedId) {
+    return (memberEntries || []).some(m => m.id === selectedId);
+  }
+  if (!nickText) return true;
+  const q = nickText.trim().toLowerCase();
+  if (!q) return true;
+  return (memberEntries || []).some(m => String(m.nickname || "").toLowerCase().includes(q));
+}
+
+function onNicknameFilterInput(){
+  const val = document.getElementById("myNicknameFilter").value;
+  selectedMemberIdFilter = "";
+  document.getElementById("onlyMyBandsCheck").checked = Boolean(val.trim());
+  renderAllBands();
+}
+
+attachPrefixAutocomplete("myNicknameFilter", () => {
+  const map = buildMemberCatalogMap(catalogRecords);
+  return [...map.values()]
+    .sort((a, b) => b.count - a.count || a.nickname.localeCompare(b.nickname, "ja") || a.id.localeCompare(b.id))
+    .map(m => ({
+      label: m.nickname,
+      subLabel: formatMemberDistinctTag(m, false) || `出演${m.count}回`,
+      value: m.nickname,
+      id: m.id
+    }));
+}, {
+  maxItems: 8,
+  onSelect: item => {
+    selectedMemberIdFilter = item?.id || "";
+    document.getElementById("onlyMyBandsCheck").checked = Boolean(document.getElementById("myNicknameFilter").value.trim() || selectedMemberIdFilter);
+    renderAllBands();
+  }
+});
+
+function isStageAlreadyInPersonal(st){
+  const existingKeys = new Set(records.map(stageKey));
+  return existingKeys.has(st.key);
+}
+
+function addStagesToPersonalByKeys(keys){
+  const keySet = new Set(keys);
+  const toAdd = catalogRecords.filter(r => keySet.has(stageKey(r)));
+  if (!toAdd.length) {
+    alert("追加対象のデータが見つかりませんでした。");
+    return;
+  }
+  const existingIds = new Set(personalRecords.map(r => String(r.id)));
+  const existingStageKeys = new Set(records.map(stageKey));
+  let addedStageCount = 0;
+  const addedKeysInThisCall = new Set();
+
+  toAdd.forEach(item => {
+    const sk = stageKey(item);
+    if (!existingStageKeys.has(sk) && !addedKeysInThisCall.has(sk)) {
+      addedStageCount += 1;
+      addedKeysInThisCall.add(sk);
+    }
+    const idStr = String(item.id);
+    if (!existingIds.has(idStr)) {
+      const entries = normalizeMemberEntries(item);
+      personalRecords.push({
+        ...item,
+        id: `catpick-${idStr}-${Math.random().toString(36).slice(2, 6)}`,
+        memberEntries: entries,
+        members: entries.map(m => m.nickname)
+      });
+      existingIds.add(idStr);
+    }
+  });
+
+  savePersonalRecords();
+  syncCombinedRecords();
+  renderAll();
+  renderRecords();
+  renderAllBands();
+  alert(addedStageCount > 0
+    ? `${addedStageCount}ステージ（${toAdd.length}曲）を自分の「記録一覧」に追加しました！`
+    : `選択したバンドの曲データ（${toAdd.length}曲）を自分の「記録一覧」に反映しました。`
+  );
+}
+
+function addSingleStageToPersonal(encodedKey){
+  addStagesToPersonalByKeys([decodeURIComponent(encodedKey)]);
+}
+
+function addSelectedAllBandsToPersonal(){
+  const checked = [...document.querySelectorAll(".allbandCheck:checked")];
+  if (!checked.length) {
+    alert("「記録一覧」に追加したいステージにチェックを入れてください。");
+    return;
+  }
+  const keys = checked.map(cb => decodeURIComponent(cb.value));
+  addStagesToPersonalByKeys(unique(keys));
+}
+
+function toggleAllAllBandChecks(checked){
+  document.querySelectorAll(".allbandCheck:not(:disabled)").forEach(cb => { cb.checked = checked; });
+}
+
+function renderAllBandsRankings(filteredRecords, stages){
+  const rankLimit = Number(document.getElementById("allbandsRankLimit")?.value || 10);
+  const comboMode = document.getElementById("allbandsComboSize")?.value || "2";
+
+  document.getElementById("allbandsArtistRankTitle").textContent = `コピーされたアーティスト TOP${rankLimit}`;
+  document.getElementById("allbandsSongRankTitle").textContent = `よく演奏された曲 TOP${rankLimit}`;
+  document.getElementById("allbandsMemberRankTitle").textContent = `参加メンバー TOP${rankLimit}（出演回数）`;
+  const comboTitleSuffix = comboMode === "2" ? "（2人組）" : comboMode === "3" ? "（3人組）" : "（バンド単位）";
+  document.getElementById("allbandsComboRankTitle").textContent = `よく組まれたメンバー組み合わせ TOP${rankLimit}${comboTitleSuffix}`;
+
+  const stageArtists = [];
+  stages.forEach(st => {
+    st.artists.forEach(a => stageArtists.push(a));
+  });
+  const artistTop = countBy(stageArtists).slice(0, rankLimit);
+  const songTop = countBy(buildSongRankItems(filteredRecords)).slice(0, rankLimit);
+  const memberTop = countMembersById(stages, false).slice(0, rankLimit);
+  const comboTop = countMemberCombinations(stages, comboMode).slice(0, rankLimit);
+
+  rank("allbandsArtistRank", artistTop);
+  rank("allbandsSongRank", songTop);
+  rank("allbandsMemberRank", memberTop);
+  rank("allbandsComboRank", comboTop);
+}
+
+function renderAllBands(){
+  const ys = unique(catalogRecords.map(getFiscalYear)).sort((a, b) => Number(b) - Number(a) || b.localeCompare(a, "ja"));
+  const bandYearSel = document.getElementById("allbandsYear");
+  if (bandYearSel) {
+    const cur = bandYearSel.value;
+    bandYearSel.innerHTML = '<option value="all">全年度</option>' + ys.map(y => `<option value="${esc(y)}">${esc(y)}年度</option>`).join("");
+    if (ys.includes(cur)) bandYearSel.value = cur;
+  }
+
+  const q = (document.getElementById("allbandsSearch")?.value || "").trim().toLowerCase();
+  const adv = getAdvancedSearchFilters();
+  updateAdvancedSearchBadge(adv);
+
+  const nick = (document.getElementById("myNicknameFilter")?.value || "").trim();
+  const onlyMine = document.getElementById("onlyMyBandsCheck")?.checked ?? false;
+  const hideAdded = document.getElementById("hideAlreadyAddedCheck")?.checked ?? false;
+  const fy = bandYearSel ? bandYearSel.value : "all";
+  const incG = document.getElementById("allbandsIncludeGuerilla")?.checked ?? true;
+  const sortKey = document.getElementById("allbandsSort")?.value || "recent-desc";
+
+  const filtered = catalogRecords.filter(r => {
+    if (fy !== "all" && getFiscalYear(r) !== fy) return false;
+    if (!incG && isGuerillaRecord(r)) return false;
+    const entries = normalizeMemberEntries(r);
+    if (onlyMine && (selectedMemberIdFilter || nick) && !memberMatchesFilter(entries, selectedMemberIdFilter, nick)) return false;
+
+    if (adv.band && !String(r.band || "").toLowerCase().includes(adv.band)) return false;
+    if (adv.artist && !String(r.artist || "").toLowerCase().includes(adv.artist)) return false;
+    if (adv.song && !String(r.song || "").toLowerCase().includes(adv.song)) return false;
+    if (adv.live && !String(r.liveName || "").toLowerCase().includes(adv.live)) return false;
+    if (adv.member && !entries.some(m => String(m.nickname || "").toLowerCase().includes(adv.member))) return false;
+
+    if (!q) return true;
+    const rFy = getFiscalYear(r);
+    const gTag = isGuerillaRecord(r) ? "ゲリラ" : "";
+    const hay = [
+      r.date,
+      rFy ? rFy + "年度" : "",
+      gTag,
+      r.liveName || "",
+      r.band || "",
+      r.artist || "",
+      r.song || "",
+      ...entries.map(m => `${m.nickname} ${m.id}`)
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  let stages = groupByStage(filtered);
+  if (hideAdded) {
+    stages = stages.filter(st => !isStageAlreadyInPersonal(st));
+  }
+
+  const statsEl = document.getElementById("allbandsPoolStats");
+  if (statsEl) {
+    statsEl.textContent = `全ステージ：${groupByStage(catalogRecords).length}件（表示中：${stages.length}件）`;
+  }
+
+  renderAllBandsRankings(filtered, stages);
+
+  const container = document.getElementById("allbandsContent");
+  if (!container) return;
+
+  if (!stages.length) {
+    container.innerHTML = '<div class="empty">条件に一致するステージがありません。</div>';
+    return;
+  }
+
+  const nickLower = nick.toLowerCase();
+  const renderMemberBadges = (entries) => (entries || []).map(m => {
+    const isMe = selectedMemberIdFilter
+      ? m.id === selectedMemberIdFilter
+      : Boolean(nickLower && String(m.nickname || "").toLowerCase().includes(nickLower));
+    return `<span class="pill-tag${isMe ? " me" : ""}">${esc(m.nickname)}</span>`;
+  }).join("") || '<span class="small">-</span>';
+
+  const sortedStages = [...stages].sort((a, b) => {
+    if (sortKey === "recent-asc") return (a.date || "").localeCompare(b.date || "") || a.band.localeCompare(b.band, "ja");
+    if (sortKey === "songs-desc") return b.songs.length - a.songs.length || (b.date || "").localeCompare(a.date || "");
+    if (sortKey === "name-asc") return a.band.localeCompare(b.band, "ja") || (b.date || "").localeCompare(a.date || "");
+    return (b.date || "").localeCompare(a.date || "") || a.band.localeCompare(b.band, "ja");
+  });
+
+  // カード表示時は全曲表示
+  if (allBandsViewMode === "cards") {
+    container.innerHTML = `<div class="band-summary-grid">${sortedStages.map(st => {
+      const added = isStageAlreadyInPersonal(st);
+      const encKey = encodeURIComponent(st.key);
+      return `
+      <div class="band-master-card">
+        <div class="band-master-top">
+          <div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+              <input type="checkbox" class="allbandCheck" data-kind="stage" value="${encKey}" ${added ? "disabled" : ""}>
+              <span class="band-master-name">${esc(st.band)}</span>
+            </label>
+            <div class="band-master-meta">${esc(st.date)}（${esc(st.fiscalYear || "-")}年度）${st.liveName ? " / " + esc(st.liveName) : ""}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${st.isGuerilla ? '<span class="badge guerilla">ゲリラ</span>' : ''}
+            ${added ? '<span class="badge added">追加済み</span>' : `<button type="button" class="btn primary sm" onclick="addSingleStageToPersonal('${encKey}')">追加</button>`}
+          </div>
+        </div>
+        <div class="small"><strong>アーティスト：</strong>${esc([...st.artists].join(", "))}</div>
+        <div class="pill-row">${renderMemberBadges(st.memberEntries)}</div>
+        <ol class="song-sublist">${st.songs.map(s => `<li>${esc(s.song)} <span class="small">(${esc(s.artist)})</span></li>`).join("")}</ol>
+      </div>
+    `;
+    }).join("")}</div>`;
+    return;
+  }
+
+  // 一覧（テーブル）表示時は曲をデフォルトで隠し、ボタン押下で表示
+  container.innerHTML = `<table><tr><th><input type="checkbox" onchange="toggleAllAllBandChecks(this.checked)"></th><th>時期 / 年度</th><th>ライブ名</th><th>バンド名</th><th>アーティスト</th><th>メンバー（ニックネーム）</th><th>セットリスト</th><th>記録一覧へ</th></tr>${sortedStages.map(st => {
+    const added = isStageAlreadyInPersonal(st);
+    const encKey = encodeURIComponent(st.key);
+    const isSongsOpen = expandedAllBandStages.has(st.key);
+    const songsHtml = isSongsOpen
+      ? `<ol class="song-sublist">${st.songs.map(s => `<li>${esc(s.song)} <span class="small">(${esc(s.artist)})</span></li>`).join("")}</ol>`
+      : "";
+    return `
+    <tr>
+      <td><input type="checkbox" class="allbandCheck" data-kind="stage" value="${encKey}" ${added ? "disabled" : ""}></td>
+      <td>${esc(st.date)}<div class="small">${esc(st.fiscalYear)}年度</div></td>
+      <td>${st.isGuerilla ? `${esc(st.liveName || "合宿ゲリラ")} <span class="badge guerilla">ゲリラ</span>` : esc(st.liveName || "-")}</td>
+      <td><strong>${esc(st.band)}</strong></td>
+      <td>${esc([...st.artists].join(", "))}</td>
+      <td><div class="pill-row">${renderMemberBadges(st.memberEntries)}</div></td>
+      <td>${st.songs.length}曲 <button type="button" class="btn sm" onclick="toggleAllBandsStageSongs('${encKey}')">${isSongsOpen ? "隠す" : "曲を見る"}</button>${songsHtml}</td>
+      <td style="white-space:nowrap">${added ? '<span class="badge added">追加済み</span>' : `<button type="button" class="btn primary sm" onclick="addSingleStageToPersonal('${encKey}')">記録一覧に追加</button>`}</td>
+    </tr>
+  `;
+  }).join("")}</table>`;
+}
+
+initYearOptions();
+updateFiscalPreview();
+syncCombinedRecords();
+renderAll();
+initMemberAuth();
+</script>
+</body>
+</html>
