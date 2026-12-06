@@ -1312,19 +1312,14 @@ function extractMemberRecordsFromCatalog(member, notify = false){
   cleanupDuplicatePersonalRecords();
 
   const targetIdLower = String(member.id).trim().toLowerCase();
-  const targetNickLower = String(member.nickname || "").trim().toLowerCase();
 
-  const matched = catalogRecords.filter(r => {
-    const entries = normalizeMemberEntries(r);
-    return entries.some(m => {
-      const mIdLower = String(m.id || "").trim().toLowerCase();
-      const mNickLower = String(m.nickname || "").trim().toLowerCase();
-      const mRawNickLower = String(m.rawNickname || "").trim().toLowerCase();
-      const idMatch = mIdLower === targetIdLower;
-      const nickMatch = Boolean(targetNickLower) && (mNickLower === targetNickLower || mRawNickLower === targetNickLower);
-      return idMatch || nickMatch;
-    });
+const matched = catalogRecords.filter(r => {
+  const entries = normalizeMemberEntries(r);
+  return entries.some(m => {
+    const mIdLower = String(m.id || "").trim().toLowerCase();
+    return Boolean(targetIdLower) && mIdLower === targetIdLower;
   });
+});
 
   if (!matched.length) {
     if (notify) alert("全バンドデータから該当する出演記録は見つかりませんでした。");
