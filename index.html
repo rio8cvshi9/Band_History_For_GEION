@@ -2589,8 +2589,9 @@ function toggleShowAllSongs(checked){
   }
   renderRecords();
 }
-function toggleStageSongs(encodedKey){
-  const key = decodeURIComponent(encodedKey);
+function toggleStageSongs(btn){
+  const key = btn?.dataset?.stageKey;
+  if (!key) return;
   if (expandedStages.has(key)) expandedStages.delete(key);
   else expandedStages.add(key);
   renderRecords();
@@ -2658,7 +2659,7 @@ function renderRecords(){
           <td>${liveCell}</td>
           <td><strong>${esc(st.band)}</strong>${originBadge}</td>
           <td>${esc(artistText)}</td>
-          <td>${st.songs.length}曲 <button class="btn xs" type="button" onclick="toggleStageSongs('${encKey}')">${isOpen ? "隠す" : "曲を見る"}</button>${songListHtml}</td>
+          <td>${st.songs.length}曲 <button class="btn xs" type="button" data-stage-key="${esc(st.key)}" onclick="toggleStageSongs(this)">${isOpen ? "隠す" : "曲を見る"}</button>${songListHtml}</td>
           <td>${esc(memberText)}</td>
           <td style="white-space:nowrap">${actionCell}</td>
         </tr>`;
