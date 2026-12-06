@@ -2633,7 +2633,7 @@ function renderRecords(){
 
   const stages = sortStages(groupByStage(filteredRecords), sortKey);
   document.getElementById("recordTable").innerHTML = stages.length
-    ? `<table><tr><th>削除</th><th>時期 / 年度</th><th>ライブ名</th><th>バンド</th><th>アーティスト</th><th>曲数</th><th>メンバー</th><th>操作</th></tr>${stages.map(st => {
+    ?`<table><tr><th><input type="checkbox" title="すべて選択" onchange="toggleAllRecordChecks(this.checked)"></th><th>時期 / 年度</th><th>ライブ名</th><th>バンド</th><th>アーティスト</th><th>曲数</th><th>メンバー</th><th>操作</th></tr>${stages.map(st => {
         const encKey = encodeURIComponent(st.key);
         const isOpen = showAll || expandedStages.has(st.key);
         const artistText = [...st.artists].join(", ");
@@ -2702,6 +2702,10 @@ function deleteSelected(){
     renderRecords();
     renderAllBands();
   }
+}
+ 
+ function toggleAllRecordChecks(checked){
+  document.querySelectorAll(".rowCheck").forEach(cb => { cb.checked = checked; });
 }
 
 function getFrequentValues(arr){
