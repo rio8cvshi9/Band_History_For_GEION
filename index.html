@@ -770,13 +770,13 @@ body.auth-locked > header,body.auth-locked > main{visibility:hidden}
         <div class="ac-wrap"><input id="liveName" autocomplete="off" placeholder="例：〇〇大学祭 / 定期ライブ"></div>
       </div>
       <div class="field full"><label>バンド名</label><div class="ac-wrap"><input id="band" autocomplete="off" placeholder="例：○○大学祭バンド（頭文字から予測表示・最大5件）"></div></div>
-      <div class="field full"><label>基本のコピー元アーティスト（行ごとに指定する場合は空欄でも可）</label><div class="ac-wrap"><input id="artist" autocomplete="off" placeholder="例：BUMP OF CHICKEN（頭文字から予測表示・最大5件）"></div></div>
+      <div class="field full"><label>基本のコピー元アーティスト（行ごとに指定する場合は空欄でも可）</label><div class="ac-wrap"><input id="artist" autocomplete="off" placeholder="例：BUMP OF CHICKEN（頭文字から予測表示）"></div></div>
       <div class="field full">
         <label>曲名（1行につき1曲・一括入力可）</label>
         <textarea id="songs" oninput="updateSongPreview()" placeholder="例：
 天体観測
-カルマ
-BUMP OF CHICKEN | ダイヤモンド"></textarea>
+or
+BUMP OF CHICKEN | カルマ"></textarea>
         <div><span id="songPreview" class="preview-badge">入力済み：0曲</span></div>
         <div class="small" style="margin-top:6px">※ 改行区切りで複数曲を一気に追加できます。行内に <code>アーティスト | 曲名</code>（または <code> / </code>）と書くと、その行だけアーティストを上書きできます。</div>
       </div>
@@ -813,7 +813,7 @@ BUMP OF CHICKEN | ダイヤモンド"></textarea>
 
     <div class="filters">
       <div class="filters-left">
-        <input id="search" placeholder="時期・年度・ライブ名・バンド・アーティスト・曲・メンバーを検索" oninput="renderRecords()">
+        <input id="search" placeholder="キーワード" oninput="renderRecords()">
         <select id="recordYear" onchange="renderRecords()"><option value="all">全年度</option></select>
         <select id="sortBy" onchange="renderRecords()">
           <option value="date-desc">並べ替え：時期（新しい順）</option>
@@ -898,7 +898,7 @@ BUMP OF CHICKEN | ダイヤモンド"></textarea>
     <div class="nickname-bar">
       <label for="myNicknameFilter">ニックネームで抽出：</label>
       <div class="ac-wrap" style="max-width:290px">
-        <input id="myNicknameFilter" autocomplete="off" placeholder="ニックネームを入力（候補から選択可）" oninput="onNicknameFilterInput()">
+        <input id="myNicknameFilter" autocomplete="off" placeholder="ニックネームを入力" oninput="onNicknameFilterInput()">
       </div>
       <label class="mini-check"><input type="checkbox" id="onlyMyBandsCheck" onchange="onAllBandsFilterChange()"> 該当メンバーが含まれるステージのみ表示</label>
       <label class="mini-check"><input type="checkbox" id="hideAlreadyAddedCheck" onchange="onAllBandsFilterChange()"> 記録一覧に追加済みを隠す</label>
@@ -907,7 +907,7 @@ BUMP OF CHICKEN | ダイヤモンド"></textarea>
 
     <div class="filters" style="margin-bottom:14px">
       <div class="filters-left">
-        <input id="allbandsSearch" placeholder="キーワード一括検索（全項目）" oninput="onAllBandsFilterChange()">
+        <input id="allbandsSearch" placeholder="キーワード検索" oninput="onAllBandsFilterChange()">
         <button type="button" class="btn sm" id="advSearchToggleBtn" onclick="toggleAdvancedSearchPanel()">詳細検索 <span id="advActiveBadge" class="badge count" style="display:none">0</span></button>
         <select id="allbandsYear" onchange="onAllBandsFilterChange()"><option value="all">全年度</option></select>
         <select id="allbandsSort" onchange="onAllBandsFilterChange()">
